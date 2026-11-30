@@ -88,10 +88,11 @@ export const SkillAnatomyPanel: React.FC<SkillAnatomyPanelProps> = ({ skill }) =
                     key={block.id}
                     type="button"
                     onClick={() => setActiveBlockId(block.id)}
-                    className={`w-full rounded-2xl border border-l-4 p-4 text-left transition-all ${meta.borderClass} ${
+                    aria-pressed={isSelected}
+                    className={`w-full rounded-2xl p-4 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 ${
                       isSelected
-                        ? `${meta.bgClass} border-slate-300 shadow-md ring-2 ring-primary-500/20`
-                        : 'border-slate-200/80 bg-white hover:border-slate-300 hover:bg-slate-50/60'
+                        ? `${meta.bgClass} shadow-sm ring-2 ring-primary-500/30`
+                        : 'card-surface hover:bg-slate-50/60'
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">

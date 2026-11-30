@@ -15,6 +15,7 @@ import {
 import { assembleUserPrompt, MODEL_META } from '@/data/agentHubSkills';
 import type { AgentHubSkill, SkillDemoPreset } from '@/types/agentHub';
 import { copyText } from '@/utils/clipboard';
+import { ToolbarSelect } from '@/components/common/ToolbarControls';
 
 interface SkillPlaygroundPanelProps {
   skill: AgentHubSkill;
@@ -68,7 +69,7 @@ const markdownComponents: React.ComponentProps<typeof ReactMarkdown>['components
   ul: ({ children }) => <ul className="my-2 ml-5 list-disc space-y-1 text-sm text-slate-700">{children}</ul>,
   ol: ({ children }) => <ol className="my-2 ml-5 list-decimal space-y-1 text-sm text-slate-700">{children}</ol>,
   blockquote: ({ children }) => (
-    <blockquote className="my-3 border-l-4 border-primary-400 bg-primary-50/40 px-4 py-2 text-sm text-slate-700">
+    <blockquote className="my-3 rounded-xl bg-primary-50/60 px-4 py-3 text-sm text-slate-700">
       {children}
     </blockquote>
   ),
@@ -249,17 +250,12 @@ ${assembledUserPrompt}
                 </label>
 
                 {field.type === 'select' && field.options ? (
-                  <select
+                  <ToolbarSelect
+                    ariaLabel={field.label}
                     value={inputValues[field.key] ?? field.defaultValue ?? ''}
-                    onChange={(e) => onInputChange(field.key, e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-800 transition focus:border-primary-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary-500/10"
-                  >
-                    {field.options.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.label}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={(value) => onInputChange(field.key, value)}
+                    options={field.options.map((opt) => ({ key: opt.value, label: opt.label }))}
+                  />
                 ) : field.type === 'textarea' ? (
                   <textarea
                     rows={5}

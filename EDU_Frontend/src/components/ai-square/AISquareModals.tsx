@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { createPortal } from 'react-dom';
+import React, { useEffect, useState } from 'react';
+import PageDialog from '@/components/common/PageDialog';
+import PageDrawer from '@/components/common/PageDrawer';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -28,7 +28,13 @@ export const ToolTeachingDrawer: React.FC<ToolTeachingDrawerProps> = ({ tool, on
   const navigate = useNavigate();
   const [copiedCmd, setCopiedCmd] = useState(false);
 
-  if (typeof document === 'undefined') return null;
+  useEffect(() => { setCopiedCmd(false); }, [tool?.id]);
+  useEffect(() => {
+    if (!tool) return;
+    const close = (event: KeyboardEvent) => { if (event.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', close);
+    return () => window.removeEventListener('keydown', close);
+  }, [tool, onClose]);
 
   const relatedSkills = tool
     ? tool.teachingUsage.relatedSkillSlugs
@@ -45,25 +51,10 @@ export const ToolTeachingDrawer: React.FC<ToolTeachingDrawerProps> = ({ tool, on
     }
   };
 
-  return createPortal(
-    <AnimatePresence>
+  return (
+    <PageDrawer isOpen={!!tool} onClose={onClose} panelClassName="flex max-w-lg flex-col" zIndexClassName="z-[10000]">
       {tool && (
-        <div className="fixed inset-0 z-[10000] flex justify-end">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-            className="absolute inset-0 bg-slate-900/45 backdrop-blur-sm"
-          />
-
-          <motion.div
-            initial={{ x: '100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-            className="relative z-10 flex h-full w-full max-w-lg flex-col bg-white shadow-2xl"
-          >
+          <div role="dialog" aria-modal="true" aria-label={tool.name} className="flex min-h-0 flex-1 flex-col">
             {/* 头部 */}
             <div className="flex items-start justify-between gap-4 border-b border-slate-100 p-6">
               <div className="flex items-center gap-3.5">
@@ -93,7 +84,7 @@ export const ToolTeachingDrawer: React.FC<ToolTeachingDrawerProps> = ({ tool, on
             </div>
 
             {/* 内容区 */}
-            <div className="flex-1 space-y-5 overflow-y-auto p-6">
+            <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-6">
               <div>
                 <div className="text-xs font-bold uppercase tracking-wider text-slate-400">教学定位</div>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
@@ -186,7 +177,7 @@ export const ToolTeachingDrawer: React.FC<ToolTeachingDrawerProps> = ({ tool, on
             </div>
 
             {/* 底部按钮 */}
-            <div className="flex items-center gap-3 border-t border-slate-100 p-5">
+            <div className="flex shrink-0 flex-wrap items-center gap-3 border-t border-slate-100 p-5">
               <a
                 href={tool.url}
                 target="_blank"
@@ -207,11 +198,9 @@ export const ToolTeachingDrawer: React.FC<ToolTeachingDrawerProps> = ({ tool, on
                 去学习中心
               </button>
             </div>
-          </motion.div>
-        </div>
+          </div>
       )}
-    </AnimatePresence>,
-    document.body
+    </PageDrawer>
   );
 };
 
@@ -225,7 +214,13 @@ export const ModelApiModal: React.FC<ModelApiModalProps> = ({ model, onClose }) 
   const [mode, setMode] = useState<'harness' | 'python'>('harness');
   const [copied, setCopied] = useState(false);
 
-  if (typeof document === 'undefined') return null;
+  useEffect(() => { setCopied(false); setMode('harness'); }, [model?.id]);
+  useEffect(() => {
+    if (!model) return;
+    const close = (event: KeyboardEvent) => { if (event.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', close);
+    return () => window.removeEventListener('keydown', close);
+  }, [model, onClose]);
 
   const snippet = model
     ? mode === 'harness'
@@ -242,28 +237,15 @@ export const ModelApiModal: React.FC<ModelApiModalProps> = ({ model, onClose }) 
     }
   };
 
-  return createPortal(
-    <AnimatePresence>
+  return (
+    <PageDialog isOpen={!!model} onClose={onClose} panelClassName="max-w-2xl" zIndexClassName="z-[10000]">
       {model && (
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-[10000] flex items-center justify-center p-4"
+          aria-label={`${model.name} 接入配置`}
+          className="min-h-0 overflow-y-auto"
         >
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-            className="absolute inset-0 bg-slate-900/50 backdrop-blur-sm"
-          />
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 16 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 16 }}
-            className="relative z-10 w-full max-w-2xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl"
-          >
             <div className="flex items-start justify-between gap-4 border-b border-slate-100 p-6">
               <div>
                 <div className="inline-flex items-center gap-1.5 rounded-full bg-primary-50 px-3 py-1 text-xs font-bold text-primary-700">
@@ -345,10 +327,8 @@ export const ModelApiModal: React.FC<ModelApiModalProps> = ({ model, onClose }) 
                 </button>
               </div>
             </div>
-          </motion.div>
         </div>
       )}
-    </AnimatePresence>,
-    document.body
+    </PageDialog>
   );
 };

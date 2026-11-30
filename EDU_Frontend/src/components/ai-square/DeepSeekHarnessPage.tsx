@@ -33,6 +33,8 @@ import {
 import { copyText } from '@/utils/clipboard';
 import { SkillIcon } from './SkillIcon';
 import HarnessFrame from '@/components/study/HarnessFrame';
+import { Select, SelectItem, SelectSection } from '@heroui/react';
+import { toolbarSelectClassNames, toolbarSelectItemClassNames } from '@/components/common/ToolbarControls';
 
 type SidebarTab = 'skill' | 'model' | 'anatomy';
 
@@ -102,7 +104,7 @@ const DeepSeekHarnessPage: React.FC = () => {
     <div className="min-h-screen bg-[#f4f7fb] pt-20 pb-8">
       <div className="mx-auto flex max-w-[1600px] flex-col gap-4 px-4 md:px-6">
         {/* 顶部工作台控制条 */}
-        <header className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white/90 px-4 py-3 shadow-sm backdrop-blur-md">
+        <header className="card-surface flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3">
           <div className="flex flex-wrap items-center gap-3">
             <Link
               to="/ai-square"
@@ -141,7 +143,7 @@ const DeepSeekHarnessPage: React.FC = () => {
         <div className="flex min-h-[calc(100vh-168px)] flex-col gap-4 lg:flex-row">
           {/* 左侧可折叠教学装配侧栏 */}
           {sidebarOpen && (
-            <aside className="flex w-full shrink-0 flex-col rounded-2xl border border-slate-200/80 bg-white/95 shadow-sm lg:w-[370px]">
+            <aside className="card-surface flex w-full min-w-0 shrink-0 flex-col rounded-2xl lg:w-[370px]">
               {/* 侧栏 Tab */}
               <div className="grid grid-cols-3 gap-1 border-b border-slate-100 p-2">
                 {(
@@ -180,25 +182,34 @@ const DeepSeekHarnessPage: React.FC = () => {
                       <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-slate-400">
                         选择教学 Skill
                       </label>
-                      <select
-                        value={activeSkill.slug}
-                        onChange={(e) => handleSelectSkill(e.target.value)}
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-800 focus:border-primary-500 focus:bg-white focus:outline-none"
+                      <Select
+                        aria-label="选择教学 Skill"
+                        selectedKeys={[activeSkill.slug]}
+                        onSelectionChange={(keys) => {
+                          const key = Array.from(keys)[0];
+                          if (typeof key === 'string') handleSelectSkill(key);
+                        }}
+                        disallowEmptySelection
+                        classNames={toolbarSelectClassNames}
+                        listboxProps={{ itemClasses: {
+                          ...toolbarSelectItemClassNames,
+                          title: 'whitespace-normal break-words text-sm font-medium text-slate-700',
+                        } }}
                       >
                         {AGENT_HUB_CATEGORIES.filter((category) => category.id !== 'all').map((category) => (
-                          <optgroup key={category.id} label={category.label}>
+                          <SelectSection key={category.id} title={category.label} showDivider>
                             {AGENT_HUB_SKILLS.filter((item) => item.category === category.id).map((item) => (
-                              <option key={item.slug} value={item.slug}>
-                                {item.name}（/{item.slug}）
-                              </option>
+                              <SelectItem key={item.slug} textValue={item.name} description={`/${item.slug}`}>
+                                {item.name}
+                              </SelectItem>
                             ))}
-                          </optgroup>
+                          </SelectSection>
                         ))}
-                      </select>
+                      </Select>
                     </div>
 
                     {/* 当前 Skill 摘要卡 */}
-                    <div className="rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4">
+                    <div className="rounded-xl bg-slate-50/80 p-4">
                       <div className="flex items-start gap-3">
                         <div
                           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${activeSkill.accentClass}`}
@@ -270,7 +281,7 @@ const DeepSeekHarnessPage: React.FC = () => {
                           return (
                             <div
                               key={key}
-                              className="rounded-2xl border border-slate-200/80 bg-white p-3 shadow-sm"
+                              className="rounded-xl bg-slate-50/80 p-3"
                             >
                               <div className="flex items-center justify-between gap-2">
                                 <span className="text-xs font-bold text-slate-800">{item.label}</span>
@@ -339,7 +350,7 @@ const DeepSeekHarnessPage: React.FC = () => {
                       </div>
                     </div>
 
-                    <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs">
+                    <div className="rounded-xl bg-slate-50/80 p-3.5 text-xs">
                       <div className="flex items-center gap-1.5 font-bold text-slate-800">
                         <Cpu className="h-3.5 w-3.5 text-primary-600" />
                         {activeModel.name} · 适用实训
@@ -395,7 +406,7 @@ const DeepSeekHarnessPage: React.FC = () => {
                       return (
                         <div
                           key={block.id}
-                          className={`rounded-2xl border border-l-4 border-slate-200 bg-white p-3.5 ${meta.borderClass}`}
+                          className="card-surface rounded-xl p-4"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span className={`rounded-md px-2 py-0.5 text-[10px] font-bold ${meta.badgeClass}`}>
@@ -422,7 +433,7 @@ const DeepSeekHarnessPage: React.FC = () => {
             </aside>
           )}
 
-          <section className="relative h-[calc(100vh-160px)] min-h-[560px] flex-1 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <section className="card-surface relative h-[calc(100vh-160px)] min-h-[560px] min-w-0 flex-1 overflow-hidden rounded-2xl">
             <HarnessFrame square />
           </section>
         </div>
