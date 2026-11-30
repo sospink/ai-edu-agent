@@ -4,7 +4,7 @@ import { AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { Background } from '@/components/common/Background';
 import Navbar from '@/components/layout/Navbar';
-import Hero from '@/components/home/Hero';
+import Hero from '@/components/home/VideoHero';
 import { PainPoints, Solutions } from '@/components/home/Features';
 import Ecosystem from '@/components/home/Ecosystem';
 import { Curriculum, Platform, LearningModes } from '@/components/home/Curriculum';

@@ -165,6 +165,14 @@ export const resources = {
     },
     home: {
       hero: {
+        video: {
+          eyebrow: '在真实项目中，探索智能体开发',
+          headline: '从理解 AI，到亲手构建。',
+          description: '课程学习、云端实训与智能助教，让每一次探索都有实践成果。',
+          cta: '进入学习中心',
+          pause: '暂停背景视频',
+          play: '播放背景视频',
+        },
         tagline: '探索智能体技术应用新方向',
         descriptionPrefix: '深度集成',
         descriptionVendors: '阿里通义 / 智谱 GLM',
@@ -392,6 +400,14 @@ export const resources = {
     },
     home: {
       hero: {
+        video: {
+          eyebrow: 'Explore agent development through real projects',
+          headline: 'Understand AI. Then build with it.',
+          description: 'Courses, cloud labs, and an AI tutor turn ideas into hands-on experience.',
+          cta: 'Start learning',
+          pause: 'Pause background video',
+          play: 'Play background video',
+        },
         tagline: 'Explore new directions for agent technology',
         descriptionPrefix: 'Deeply integrated with',
         descriptionVendors: 'Alibaba Tongyi / Zhipu GLM',
