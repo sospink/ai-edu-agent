@@ -164,6 +164,18 @@ export const resources = {
       },
     },
     home: {
+      journey: {
+        badge: 'Agent EDU Lab · 实践学习路径',
+        title: '把学习、实训与交付连在一起。',
+        highlight: '让每一步，都成为实践成果。',
+        description: '从课程理解到项目构建，再到验证与提交。学生、教师和智能助教，共同完成一次完整的实践。',
+        stages: {
+          learn: { label: '学习', items: ['基础课程', '技能导航', '双语资料', '助教答疑'] },
+          build: { label: '构建', items: ['云端 WebIDE', '共享工作目录', '项目代码编辑', '桌面效果预览'] },
+          verify: { label: '验证', items: ['终端运行', '步骤自动验证', '结果人工复核', '问题修正'] },
+          deliver: { label: '交付', items: ['成果导出', '作业提交', '教师反馈', '实验报告'] },
+        },
+      },
       hero: {
         video: {
           eyebrow: '在真实项目中，探索智能体开发',
@@ -399,6 +411,18 @@ export const resources = {
       },
     },
     home: {
+      journey: {
+        badge: 'Agent EDU Lab · Hands-on learning',
+        title: 'One path from learning to delivery.',
+        highlight: 'Turn each step into practical progress.',
+        description: 'Learn the concepts, build a project, verify your work, and share the results. Students, teachers, and an AI tutor work together along the way.',
+        stages: {
+          learn: { label: 'Learn', items: ['Core courses', 'Skill navigation', 'Bilingual materials', 'AI tutor guidance'] },
+          build: { label: 'Build', items: ['Cloud WebIDE', 'Shared workspace', 'Project development', 'Desktop previews'] },
+          verify: { label: 'Verify', items: ['Terminal execution', 'Automated step checks', 'Human review', 'Issue resolution'] },
+          deliver: { label: 'Deliver', items: ['Exported artifacts', 'Assignment submission', 'Teacher feedback', 'Lab reports'] },
+        },
+      },
       hero: {
         video: {
           eyebrow: 'Explore agent development through real projects',

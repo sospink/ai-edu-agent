@@ -7,7 +7,8 @@ import Navbar from '@/components/layout/Navbar';
 import Hero from '@/components/home/VideoHero';
 import { PainPoints, Solutions } from '@/components/home/Features';
 import Ecosystem from '@/components/home/Ecosystem';
-import { Curriculum, Platform, LearningModes } from '@/components/home/Curriculum';
+import { Curriculum, Platform } from '@/components/home/Curriculum';
+import PrecisionSection from '@/components/home/PrecisionSection';
 import { Scenarios, MarketDemand, ServiceSupport, FinalCTA } from '@/components/home/InfoSections';
 import Footer from '@/components/layout/Footer';
 import LoginPage from '@/components/auth/LoginPage';
@@ -68,7 +69,7 @@ const HomePage: React.FC = () => (
     <Ecosystem />
     <Curriculum />
     <Platform />
-    <LearningModes />
+    <PrecisionSection />
     <Scenarios />
     <MarketDemand />
     <ServiceSupport />
