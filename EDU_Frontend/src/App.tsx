@@ -11,6 +11,7 @@ import { Curriculum, Platform } from '@/components/home/Curriculum';
 import PrecisionSection from '@/components/home/PrecisionSection';
 import { Scenarios, MarketDemand, ServiceSupport, FinalCTA } from '@/components/home/InfoSections';
 import Footer from '@/components/layout/Footer';
+import HomeFooter from '@/components/home/HomeFooter';
 import LoginPage from '@/components/auth/LoginPage';
 import AdminPanel from '@/components/admin/AdminPanel';
 import TeacherPanel from '@/components/teacher/TeacherPanel';
@@ -173,6 +174,7 @@ interface MainLayoutProps {
 
 const MainLayout: React.FC<MainLayoutProps> = ({ children, currentUser, onLogout, onLoginClick }) => {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   return (
     <div>
@@ -217,7 +219,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children, currentUser, onLogout
         {children}
       </main>
 
-      <Footer />
+      {pathname === '/' ? <HomeFooter /> : <Footer />}
       <BackToTop />
       <GuideHub />
 

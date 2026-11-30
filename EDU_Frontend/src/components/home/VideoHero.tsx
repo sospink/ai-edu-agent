@@ -40,7 +40,7 @@ const VideoHero: React.FC = () => {
   return (
     <section
       aria-labelledby="home-hero-title"
-      className="relative isolate flex h-[calc(100svh-160px)] min-h-[640px] w-full overflow-hidden bg-[#fafafa] md:h-[calc(100svh-190px)] lg:min-h-[520px]"
+      className="relative isolate flex min-h-[max(640px,100svh)] w-full overflow-hidden"
     >
       <img
         src={POSTER_URL}
@@ -65,7 +65,7 @@ const VideoHero: React.FC = () => {
         />
       )}
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1600px] items-end px-6 pb-10 pt-28 sm:px-12 sm:pb-14 md:px-20 lg:px-28 lg:pb-16">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1600px] items-end px-6 pb-28 pt-28 sm:px-12 sm:pb-14 md:px-20 lg:px-28 lg:pb-16">
         <div className="max-w-[310px] sm:max-w-[390px]">
           <Link
             to="/projects"

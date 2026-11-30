@@ -2,7 +2,6 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 
 const LOGO_ICON = '/home/platform-mark.png';
-const BACKGROUND = '/home/learning-journey.webp';
 const LINE_GRADIENT =
   'linear-gradient(to bottom, #fe881b 0%, #ac24ff 25%, #f79fff 50%, #ffd600 66%, #fe881b 84%, transparent 100%)';
 const STAGE_IDS = ['learn', 'build', 'verify', 'deliver'] as const;
@@ -14,16 +13,8 @@ const PrecisionSection: React.FC = () => {
     <section
       id="learning-journey"
       aria-labelledby="learning-journey-title"
-      className="relative isolate w-full overflow-hidden bg-white px-6 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
+      className="relative isolate w-full overflow-hidden px-6 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
     >
-      <img
-        src={BACKGROUND}
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        decoding="async"
-        className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-bottom"
-      />
       <header className="mx-auto flex max-w-5xl flex-col items-center gap-7 text-center">
         <div className="inline-flex items-center gap-2 rounded-full bg-slate-50 px-4 py-2 text-sm font-medium text-slate-700">
           <img src={LOGO_ICON} alt="" width={20} height={20} className="h-5 w-5 shrink-0 object-contain" />
