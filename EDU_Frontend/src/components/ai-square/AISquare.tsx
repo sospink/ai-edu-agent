@@ -1,3 +1,4 @@
+import { useSquareCatalog, squareText } from '@/data/squareLocale';
 import React, { useMemo, useState } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { SplineScene } from '@/components/ui/splite';
@@ -17,18 +18,8 @@ import {
   Wrench,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import {
-  AGENT_HUB_CATEGORIES,
-  AGENT_HUB_SKILLS,
-  KIND_META,
-  MODEL_META,
-} from '@/data/agentHubSkills';
-import {
-  CAPABILITY_LAYERS,
-  ECOSYSTEM_TOOLS,
-  FOUNDATION_MODEL_GUIDES,
-  TOOL_CATEGORIES,
-} from '@/data/aiSquareEcosystem';
+
+
 import type { AgentHubCategory } from '@/types/agentHub';
 import type {
   EcosystemTool,
@@ -81,6 +72,8 @@ function BrandLogo({
 }
 
 const AISquare: React.FC = () => {
+  const { squareLocale, AGENT_HUB_CATEGORIES, AGENT_HUB_SKILLS, KIND_META, MODEL_META, CAPABILITY_LAYERS, ECOSYSTEM_TOOLS, FOUNDATION_MODEL_GUIDES, TOOL_CATEGORIES } = useSquareCatalog();
+
   const navigate = useNavigate();
 
   const [activeSkillCategory, setActiveSkillCategory] = useState<'all' | AgentHubCategory>('all');
@@ -107,12 +100,12 @@ const AISquare: React.FC = () => {
       return AGENT_HUB_SKILLS.filter((s) => s.isFeaturedOnSquare).slice(0, 6);
     }
     return AGENT_HUB_SKILLS.filter((s) => s.category === activeSkillCategory);
-  }, [activeSkillCategory]);
+  }, [activeSkillCategory, AGENT_HUB_SKILLS]);
 
   const filteredTools = useMemo(() => {
     if (activeToolCategory === 'all') return ECOSYSTEM_TOOLS;
     return ECOSYSTEM_TOOLS.filter((tool) => tool.category === activeToolCategory);
-  }, [activeToolCategory]);
+  }, [activeToolCategory, ECOSYSTEM_TOOLS]);
 
   const visibleTools =
     activeToolCategory === 'all' && !showAllTools ? filteredTools.slice(0, 8) : filteredTools;
@@ -151,18 +144,14 @@ const AISquare: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.06 }}
               className="mt-4 text-4xl font-black tracking-tight text-[#1d1d1f] md:text-6xl"
-            >
-              AI 广场
-            </motion.h1>
+            >{squareText('ui_61fa78c6f68d')}</motion.h1>
 
             <motion.p
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.12 }}
               className="mt-4 max-w-xl text-base leading-relaxed text-slate-600 md:text-lg"
-            >
-              面向智能体教学的 <strong className="font-semibold text-slate-800">DeepSeek Harness 能力装配站</strong>：挑一个感兴趣的 Skill 或国产模型配置，一键带入工作台实操体验。
-            </motion.p>
+            >{squareText('ui_7ed0c254fd82')}<strong className="font-semibold text-slate-800">{squareText('ui_63b74a4748ab')}</strong>{squareText('ui_40223ef875ec')}</motion.p>
 
             <motion.div
               initial={{ opacity: 0, y: 14 }}
@@ -175,18 +164,14 @@ const AISquare: React.FC = () => {
                 onClick={() => navigate('/ai-square/harness')}
                 className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-900/15 transition hover:-translate-y-0.5 hover:bg-primary-600"
               >
-                <Terminal className="h-4 w-4" />
-                启动 DeepSeek Harness
-                <ArrowRight className="h-4 w-4" />
+                <Terminal className="h-4 w-4" />{squareText('ui_a53c1bd93037')}<ArrowRight className="h-4 w-4" />
               </button>
               <button
                 type="button"
                 onClick={() => navigate('/ai-square/capability-map')}
                 className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300"
               >
-                <MapIcon className="h-4 w-4 text-primary-600" />
-                查看能力地图
-              </button>
+                <MapIcon className="h-4 w-4 text-primary-600" />{squareText('ui_c43bc53f6d34')}</button>
             </motion.div>
 
             <motion.div
@@ -197,12 +182,11 @@ const AISquare: React.FC = () => {
             >
               <span className="inline-flex items-center gap-1.5">
                 <Sparkles className="h-3.5 w-3.5 text-primary-500" />
-                {AGENT_HUB_SKILLS.length} 个标准 SKILL.md
-              </span>
+                {AGENT_HUB_SKILLS.length}{squareText('ui_aecd2f805c60')}</span>
               <span className="text-slate-300">·</span>
-              <span>{FOUNDATION_MODEL_GUIDES.length} 款国产模型 Harness 预设</span>
+              <span>{FOUNDATION_MODEL_GUIDES.length}{squareText('ui_6be4281bbde7')}</span>
               <span className="text-slate-300">·</span>
-              <span>{ECOSYSTEM_TOOLS.length} 款实训生态工具</span>
+              <span>{ECOSYSTEM_TOOLS.length}{squareText('ui_e5d173ed1872')}</span>
             </motion.div>
           </div>
 
@@ -233,20 +217,14 @@ const AISquare: React.FC = () => {
         <section className="mb-16">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="text-2xl font-bold text-slate-900 md:text-3xl">
-                热门教学 Skills
-              </h2>
-              <p className="mt-1 text-sm text-slate-500">
-                全部按 <code className="rounded bg-white px-1.5 py-0.5 font-mono text-xs text-slate-700">@deepseek-ai/dsh-skill</code> 规范编写，选中任意 Skill 即可直接带入 DeepSeek Harness 实操。
-              </p>
+              <h2 className="text-2xl font-bold text-slate-900 md:text-3xl">{squareText('ui_2b87b0b44749')}</h2>
+              <p className="mt-1 text-sm text-slate-500">{squareText('ui_651f3fab715a')}<code className="rounded bg-white px-1.5 py-0.5 font-mono text-xs text-slate-700">@deepseek-ai/dsh-skill</code>{squareText('ui_c3f414034bc2')}</p>
             </div>
             <button
               type="button"
               onClick={() => navigate('/ai-square/hub')}
               className="inline-flex items-center rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:border-primary-300 hover:text-primary-600"
-            >
-              浏览全部 {AGENT_HUB_SKILLS.length} 个 Skill 目录
-              <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+            >{squareText('ui_9b245b95c3b9')}{AGENT_HUB_SKILLS.length}{squareText('ui_d21bf94457db')}<ArrowRight className="ml-1.5 h-3.5 w-3.5" />
             </button>
           </div>
 
@@ -265,7 +243,7 @@ const AISquare: React.FC = () => {
                       : 'border border-slate-200 bg-white/85 text-slate-600 hover:border-slate-300 hover:bg-white hover:text-slate-900'
                   }`}
                 >
-                  {cat.id === 'all' ? '精选推荐' : cat.label}
+                  {cat.id === 'all' ? squareText('ui_6916179df7c1') : cat.label}
                 </button>
               );
             })}
@@ -321,12 +299,8 @@ const AISquare: React.FC = () => {
                         navigate(`/ai-square/hub/${skill.slug}?tab=anatomy`);
                       }}
                       className="font-semibold text-slate-500 transition hover:text-slate-900"
-                    >
-                      原理拆解
-                    </button>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-primary-50 px-3 py-1 font-semibold text-primary-700 transition group-hover:bg-primary-600 group-hover:text-white">
-                      在 Harness 中体验
-                      <ArrowRight className="h-3.5 w-3.5" />
+                    >{squareText('ui_9a2d83b29c6b')}</button>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-primary-50 px-3 py-1 font-semibold text-primary-700 transition group-hover:bg-primary-600 group-hover:text-white">{squareText('ui_2bb487c9c974')}<ArrowRight className="h-3.5 w-3.5" />
                     </span>
                   </div>
                 </motion.article>
@@ -339,12 +313,8 @@ const AISquare: React.FC = () => {
         <section className="mb-16 rounded-3xl border border-white/80 bg-white/80 p-6 shadow-[0_8px_30px_rgba(15,23,42,0.05)] backdrop-blur-md md:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5">
             <div>
-              <h2 className="text-xl font-bold text-slate-900 md:text-2xl">
-                模型配置与实训工具箱
-              </h2>
-              <p className="mt-1 text-xs text-slate-500 md:text-sm">
-                按需切换：一键生成国产模型 Harness 接入配置，或速查实训开发全链路生态工具。
-              </p>
+              <h2 className="text-xl font-bold text-slate-900 md:text-2xl">{squareText('ui_172bcc9753f6')}</h2>
+              <p className="mt-1 text-xs text-slate-500 md:text-sm">{squareText('ui_d2466a1f25e0')}</p>
             </div>
 
             <div className="flex max-w-full flex-wrap gap-1 rounded-2xl bg-slate-100 p-1 text-xs font-semibold md:text-sm">
@@ -357,8 +327,7 @@ const AISquare: React.FC = () => {
                     : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
-                <Cpu className="h-4 w-4 text-primary-600" />
-                Harness 模型配置 ({FOUNDATION_MODEL_GUIDES.length})
+                <Cpu className="h-4 w-4 text-primary-600" />{squareText('ui_a06035e198c6')}{FOUNDATION_MODEL_GUIDES.length})
               </button>
               <button
                 type="button"
@@ -369,8 +338,7 @@ const AISquare: React.FC = () => {
                     : 'text-slate-500 hover:text-slate-800'
                 }`}
               >
-                <Wrench className="h-4 w-4 text-primary-600" />
-                实训生态工具箱 ({ECOSYSTEM_TOOLS.length})
+                <Wrench className="h-4 w-4 text-primary-600" />{squareText('ui_f9548c04b774')}{ECOSYSTEM_TOOLS.length})
               </button>
             </div>
           </div>
@@ -416,18 +384,14 @@ const AISquare: React.FC = () => {
                       type="button"
                       onClick={() => navigate(`/ai-square/harness?model=${model.id}`)}
                       className="inline-flex min-h-10 flex-auto items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white transition hover:bg-primary-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
-                    >
-                      去 Harness 配置
-                      <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                    >{squareText('ui_ec9be1d4e7dd')}<ArrowRight className="h-3.5 w-3.5 shrink-0" />
                     </button>
                     <button
                       type="button"
                       onClick={() => setSelectedModelForModal(model)}
                       className="inline-flex min-h-10 flex-auto items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-primary-50 px-3 py-2 text-xs font-semibold text-primary-600 transition hover:bg-primary-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
                     >
-                      <Code2 className="h-3.5 w-3.5 shrink-0" />
-                      YAML / 代码
-                    </button>
+                      <Code2 className="h-3.5 w-3.5 shrink-0" />{squareText('ui_31934dc01550')}</button>
                   </div>
                 </div>
               ))}
@@ -464,7 +428,7 @@ const AISquare: React.FC = () => {
                     onClick={() => setShowAllTools((v) => !v)}
                     className="text-xs font-semibold text-primary-600 hover:text-primary-700"
                   >
-                    {showAllTools ? '收起部分工具' : `展开全部 ${ECOSYSTEM_TOOLS.length} 款 →`}
+                    {showAllTools ? squareText('ui_e319e961cc08') : squareText('ui_9f72df951b9f', { v0: ECOSYSTEM_TOOLS.length })}
                   </button>
                 )}
               </div>
@@ -502,17 +466,13 @@ const AISquare: React.FC = () => {
                         type="button"
                         onClick={() => setSelectedToolForDrawer(tool)}
                         className="rounded-full bg-primary-50 px-2.5 py-1 text-xs font-semibold text-primary-700 hover:bg-primary-100"
-                      >
-                        教学用法
-                      </button>
+                      >{squareText('ui_d962cdd6db0e')}</button>
                       <a
                         href={tool.url}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-slate-900"
-                      >
-                        官网
-                        <ExternalLink className="h-3 w-3" />
+                      >{squareText('ui_650738feecf7')}<ExternalLink className="h-3 w-3" />
                       </a>
                     </div>
                   </div>
@@ -530,10 +490,8 @@ const AISquare: React.FC = () => {
                 <Layers className="h-5 w-5" />
               </div>
               <div>
-                <h2 className="text-lg font-bold text-slate-900">不知道先练哪一块？看 AI Agent 五层能力地图</h2>
-                <p className="text-xs text-slate-500">
-                  从提示词工程（L1）到安全护栏（L5），按成长路线一键联动课程、工具与 Harness 实操。
-                </p>
+                <h2 className="text-lg font-bold text-slate-900">{squareText('ui_b25d3a6c1ba5')}</h2>
+                <p className="text-xs text-slate-500">{squareText('ui_b440c59acbe7')}</p>
               </div>
             </div>
             <button
@@ -541,9 +499,7 @@ const AISquare: React.FC = () => {
               onClick={() => navigate('/ai-square/capability-map')}
               className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-primary-600"
             >
-              <MapIcon className="h-3.5 w-3.5" />
-              打开完整能力地图
-              <ArrowRight className="h-3.5 w-3.5" />
+              <MapIcon className="h-3.5 w-3.5" />{squareText('ui_116b546e7462')}<ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
 
@@ -575,11 +531,11 @@ const AISquare: React.FC = () => {
 
       {/* 工具教学用法抽屉 & 模型配置弹窗 */}
       <ToolTeachingDrawer
-        tool={selectedToolForDrawer}
+        tool={ECOSYSTEM_TOOLS.find(item => item.id === selectedToolForDrawer?.id) || null}
         onClose={() => setSelectedToolForDrawer(null)}
       />
       <ModelApiModal
-        model={selectedModelForModal}
+        model={FOUNDATION_MODEL_GUIDES.find(item => item.id === selectedModelForModal?.id) || null}
         onClose={() => setSelectedModelForModal(null)}
       />
     </div>

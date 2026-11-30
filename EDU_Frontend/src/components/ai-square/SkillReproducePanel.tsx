@@ -1,3 +1,4 @@
+import { useSquareCatalog, squareText } from '@/data/squareLocale';
 import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -11,11 +12,7 @@ import {
   FlaskConical,
   Terminal,
 } from 'lucide-react';
-import {
-  buildCurlSnippet,
-  buildPythonSnippet,
-  buildSkillMarkdown,
-} from '@/data/agentHubSkills';
+import { buildCurlSnippet, buildPythonSnippet, buildSkillMarkdown } from '@/data/agentHubSkills';
 import type { AgentHubSkill } from '@/types/agentHub';
 import { copyText } from '@/utils/clipboard';
 
@@ -28,6 +25,8 @@ export const SkillReproducePanel: React.FC<SkillReproducePanelProps> = ({
   skill,
   inputValues,
 }) => {
+  const { squareLocale } = useSquareCatalog();
+
   const navigate = useNavigate();
   const [codeLang, setCodeLang] = useState<'python' | 'curl'>('python');
   const [copiedMd, setCopiedMd] = useState(false);
@@ -81,8 +80,8 @@ export const SkillReproducePanel: React.FC<SkillReproducePanelProps> = ({
                 <FileCode2 className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-slate-900">标准 SKILL.md 能力包</h3>
-                <p className="text-xs text-slate-500">可直接导入本地 Agent / IDE / OpenClaw 工作区</p>
+                <h3 className="text-base font-bold text-slate-900">{squareText('ui_23a7a3879f52')}</h3>
+                <p className="text-xs text-slate-500">{squareText('ui_ad72b03749d9')}</p>
               </div>
             </div>
 
@@ -93,16 +92,14 @@ export const SkillReproducePanel: React.FC<SkillReproducePanelProps> = ({
                 className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
               >
                 {copiedMd ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
-                {copiedMd ? '已复制' : '复制'}
+                {copiedMd ? squareText('ui_8f6f8d979c98') : squareText('ui_63d90d977348')}
               </button>
               <button
                 type="button"
                 onClick={handleDownloadMarkdown}
                 className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800"
               >
-                <Download className="h-3.5 w-3.5" />
-                下载 .md
-              </button>
+                <Download className="h-3.5 w-3.5" />{squareText('ui_3dd9ac1d1e0e')}</button>
             </div>
           </div>
 
@@ -119,8 +116,8 @@ export const SkillReproducePanel: React.FC<SkillReproducePanelProps> = ({
                 <Terminal className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-slate-900">一键复现调用代码</h3>
-                <p className="text-xs text-slate-500">已自动填入你在 Playground 中的最新输入参数</p>
+                <h3 className="text-base font-bold text-slate-900">{squareText('ui_1a09970b8dac')}</h3>
+                <p className="text-xs text-slate-500">{squareText('ui_69246d28326d')}</p>
               </div>
             </div>
 
@@ -152,7 +149,7 @@ export const SkillReproducePanel: React.FC<SkillReproducePanelProps> = ({
                 className="inline-flex items-center gap-1.5 rounded-full bg-primary-600 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-primary-700"
               >
                 {copiedCode ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                {copiedCode ? '已复制' : '复制代码'}
+                {copiedCode ? squareText('ui_8f6f8d979c98') : squareText('ui_420c20dd9fcc')}
               </button>
             </div>
           </div>
@@ -168,15 +165,12 @@ export const SkillReproducePanel: React.FC<SkillReproducePanelProps> = ({
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold text-primary-700 shadow-sm">
-              <FlaskConical className="h-3.5 w-3.5" />
-              课后动手改造挑战
-            </div>
+              <FlaskConical className="h-3.5 w-3.5" />{squareText('ui_4bb70c594e80')}</div>
             <p className="mt-3 text-sm leading-relaxed text-slate-700 md:text-base">
               {skill.labChallenge}
             </p>
             <div className="mt-3 inline-flex items-center gap-2 text-xs text-slate-500">
-              <BookOpen className="h-3.5 w-3.5 text-primary-600" />
-              配套课程：<strong className="text-slate-800">{skill.relatedCourseTitle}</strong>
+              <BookOpen className="h-3.5 w-3.5 text-primary-600" />{squareText('ui_da3793836858')}<strong className="text-slate-800">{skill.relatedCourseTitle}</strong>
             </div>
           </div>
 
@@ -186,9 +180,7 @@ export const SkillReproducePanel: React.FC<SkillReproducePanelProps> = ({
               onClick={() => navigate('/study')}
               className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-primary-600"
             >
-              <Code2 className="h-4 w-4" />
-              前往学习中心复现
-              <ArrowRight className="h-4 w-4" />
+              <Code2 className="h-4 w-4" />{squareText('ui_af5daa198743')}<ArrowRight className="h-4 w-4" />
             </button>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { getCurrentLocale } from '@/i18n';
 import type {
   CapabilityLayer,
   CapabilityTrackId,
@@ -732,7 +733,7 @@ export function getFoundationModelById(id: string): FoundationModelGuide | undef
 
 export function buildHarnessProviderYaml(model: FoundationModelGuide): string {
   const providerKey = model.id.replace(/[^a-z0-9]+/gi, '_').toLowerCase();
-  return `# 放入 ~/.dsh/profiles/default/cordis.patch.yml（或 $DSH_HOME 对应配置）
+  return `# ${getCurrentLocale() === 'zh-CN' ? '放入 ~/.dsh/profiles/default/cordis.patch.yml（或 $DSH_HOME 对应配置）' : 'Save to ~/.dsh/profiles/default/cordis.patch.yml (or the corresponding $DSH_HOME profile)'}
 providers:
   ${providerKey}:
     displayName: "${model.name} (${model.vendor})"
@@ -756,8 +757,8 @@ client = OpenAI(
 resp = client.chat.completions.create(
     model="${model.recommendedApiModel}",
     messages=[
-        {"role": "system", "content": "你是 Agent EDU Lab 实训助教，回答简洁且给出可验证步骤。"},
-        {"role": "user", "content": "用 3 句话说明 MCP 协议里 Tool 和 Resource 的区别。"},
+        {"role": "system", "content": ${JSON.stringify(getCurrentLocale() === 'zh-CN' ? '你是 Agent EDU Lab 实训助教，回答简洁且给出可验证步骤。' : 'You are Agent EDU Tutor. Give concise answers with verifiable steps in English.')}},
+        {"role": "user", "content": ${JSON.stringify(getCurrentLocale() === 'zh-CN' ? '用 3 句话说明 MCP 协议里 Tool 和 Resource 的区别。' : 'Explain the difference between MCP Tools and Resources in three sentences.')}},
     ],
 )
 

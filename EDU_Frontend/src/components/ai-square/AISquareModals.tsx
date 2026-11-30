@@ -1,3 +1,4 @@
+import { useSquareCatalog, squareText } from '@/data/squareLocale';
 import React, { useEffect, useState } from 'react';
 import PageDialog from '@/components/common/PageDialog';
 import PageDrawer from '@/components/common/PageDrawer';
@@ -13,7 +14,7 @@ import {
   Terminal,
   X,
 } from 'lucide-react';
-import { getAgentHubSkillBySlug } from '@/data/agentHubSkills';
+
 import { buildHarnessProviderYaml, buildModelApiSnippet } from '@/data/aiSquareEcosystem';
 import type { EcosystemTool, FoundationModelGuide } from '@/types/aiSquareEcosystem';
 import { copyText } from '@/utils/clipboard';
@@ -25,6 +26,8 @@ interface ToolTeachingDrawerProps {
 }
 
 export const ToolTeachingDrawer: React.FC<ToolTeachingDrawerProps> = ({ tool, onClose }) => {
+  const { squareLocale, getAgentHubSkillBySlug } = useSquareCatalog();
+
   const navigate = useNavigate();
   const [copiedCmd, setCopiedCmd] = useState(false);
 
@@ -77,7 +80,7 @@ export const ToolTeachingDrawer: React.FC<ToolTeachingDrawerProps> = ({ tool, on
                 type="button"
                 onClick={onClose}
                 className="rounded-full p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
-                aria-label="关闭抽屉"
+                aria-label={squareText('ui_e8b21da9ebb2')}
               >
                 <X className="h-5 w-5" />
               </button>
@@ -86,7 +89,7 @@ export const ToolTeachingDrawer: React.FC<ToolTeachingDrawerProps> = ({ tool, on
             {/* 内容区 */}
             <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-6">
               <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-slate-400">教学定位</div>
+                <div className="text-xs font-bold uppercase tracking-wider text-slate-400">{squareText('ui_1a1545b155b2')}</div>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
                   {tool.teachingUsage.summary}
                 </p>
@@ -94,8 +97,7 @@ export const ToolTeachingDrawer: React.FC<ToolTeachingDrawerProps> = ({ tool, on
 
               <div className="rounded-2xl border border-blue-100 bg-blue-50/50 p-4">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-blue-800">
-                  <BookOpen className="h-4 w-4 text-blue-600" />
-                  什么时候用它？（对应：{tool.courseLinkLabel}）
+                  <BookOpen className="h-4 w-4 text-blue-600" />{squareText('ui_ba87c1489c47')}{tool.courseLinkLabel})
                 </div>
                 <p className="mt-1.5 text-xs leading-relaxed text-blue-950/80">
                   {tool.teachingUsage.whenToUse}
@@ -103,9 +105,7 @@ export const ToolTeachingDrawer: React.FC<ToolTeachingDrawerProps> = ({ tool, on
               </div>
 
               <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                  3 步快速上手实训
-                </div>
+                <div className="text-xs font-bold uppercase tracking-wider text-slate-400">{squareText('ui_0efde29a0046')}</div>
                 <ol className="mt-3 space-y-2.5">
                   {tool.teachingUsage.quickSteps.map((step, idx) => (
                     <li key={idx} className="flex items-start gap-2.5 text-sm text-slate-700">
@@ -122,16 +122,14 @@ export const ToolTeachingDrawer: React.FC<ToolTeachingDrawerProps> = ({ tool, on
                 <div>
                   <div className="mb-1.5 flex items-center justify-between">
                     <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500">
-                      <Terminal className="h-3.5 w-3.5" />
-                      常用启动 / 安装命令
-                    </span>
+                      <Terminal className="h-3.5 w-3.5" />{squareText('ui_384dde7cdafa')}</span>
                     <button
                       type="button"
                       onClick={handleCopyCmd}
                       className="inline-flex items-center gap-1 text-xs font-semibold text-primary-600 hover:text-primary-700"
                     >
                       {copiedCmd ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                      {copiedCmd ? '已复制' : '复制命令'}
+                      {copiedCmd ? squareText('ui_8f6f8d979c98') : squareText('ui_605c82dd96bc')}
                     </button>
                   </div>
                   <pre className="overflow-x-auto rounded-xl bg-[#0d1117] p-3.5 font-mono text-xs text-slate-100">
@@ -143,9 +141,7 @@ export const ToolTeachingDrawer: React.FC<ToolTeachingDrawerProps> = ({ tool, on
               {relatedSkills.length > 0 && (
                 <div>
                   <div className="mb-2.5 flex items-center gap-1.5 text-xs font-bold text-slate-500">
-                    <Sparkles className="h-3.5 w-3.5 text-primary-500" />
-                    推荐搭配 Agent Hub Skills
-                  </div>
+                    <Sparkles className="h-3.5 w-3.5 text-primary-500" />{squareText('ui_89093bcb388b')}</div>
                   <div className="space-y-2">
                     {relatedSkills.map((skill) => (
                       <button
@@ -183,9 +179,7 @@ export const ToolTeachingDrawer: React.FC<ToolTeachingDrawerProps> = ({ tool, on
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-600"
-              >
-                打开官方网站
-                <ExternalLink className="h-4 w-4" />
+              >{squareText('ui_ee94b34f1718')}<ExternalLink className="h-4 w-4" />
               </a>
               <button
                 type="button"
@@ -194,9 +188,7 @@ export const ToolTeachingDrawer: React.FC<ToolTeachingDrawerProps> = ({ tool, on
                   navigate('/study');
                 }}
                 className="rounded-full border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-              >
-                去学习中心
-              </button>
+              >{squareText('ui_b1d8e44a3e17')}</button>
             </div>
           </div>
       )}
@@ -210,6 +202,8 @@ interface ModelApiModalProps {
 }
 
 export const ModelApiModal: React.FC<ModelApiModalProps> = ({ model, onClose }) => {
+  const { squareLocale, getAgentHubSkillBySlug } = useSquareCatalog();
+
   const navigate = useNavigate();
   const [mode, setMode] = useState<'harness' | 'python'>('harness');
   const [copied, setCopied] = useState(false);
@@ -243,25 +237,23 @@ export const ModelApiModal: React.FC<ModelApiModalProps> = ({ model, onClose }) 
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`${model.name} 接入配置`}
+          aria-label={squareText('ui_65d6a92cdf20', { v0: model.name })}
           className="min-h-0 overflow-y-auto"
         >
             <div className="flex items-start justify-between gap-4 border-b border-slate-100 p-6">
               <div>
                 <div className="inline-flex items-center gap-1.5 rounded-full bg-primary-50 px-3 py-1 text-xs font-bold text-primary-700">
-                  <Code2 className="h-3.5 w-3.5" />
-                  DeepSeek Harness & API 接入配置
-                </div>
+                  <Code2 className="h-3.5 w-3.5" />{squareText('ui_2a723ababa3e')}</div>
                 <h3 className="mt-2.5 text-xl font-bold text-slate-900">
-                  {model.name}（{model.vendor}）
+                  {model.name} ({model.vendor})
                 </h3>
-                <p className="mt-1 text-xs text-slate-500">适用实训：{model.bestForLabs}</p>
+                <p className="mt-1 text-xs text-slate-500">{squareText('ui_c58a94a0b7c4')}{model.bestForLabs}</p>
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 className="rounded-full p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
-                aria-label="关闭弹窗"
+                aria-label={squareText('ui_617e99107e2a')}
               >
                 <X className="h-5 w-5" />
               </button>
@@ -296,7 +288,7 @@ export const ModelApiModal: React.FC<ModelApiModalProps> = ({ model, onClose }) 
                   className="inline-flex items-center gap-1.5 rounded-full bg-primary-600 px-3.5 py-1.5 font-semibold text-white transition hover:bg-primary-700"
                 >
                   {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                  {copied ? '已复制配置' : mode === 'harness' ? '复制 YAML 配置' : '复制 Python 代码'}
+                  {copied ? squareText('ui_4c6c0386cc26') : mode === 'harness' ? squareText('ui_0dd14406f061') : squareText('ui_d42dbb1891c4')}
                 </button>
               </div>
 
@@ -310,9 +302,7 @@ export const ModelApiModal: React.FC<ModelApiModalProps> = ({ model, onClose }) 
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
-                >
-                  前往开放平台申请 Key
-                  <ExternalLink className="h-3.5 w-3.5" />
+                >{squareText('ui_b11a51762c51')}<ExternalLink className="h-3.5 w-3.5" />
                 </a>
                 <button
                   type="button"
@@ -321,9 +311,7 @@ export const ModelApiModal: React.FC<ModelApiModalProps> = ({ model, onClose }) 
                     navigate(`/ai-square/harness?model=${model.id}`);
                   }}
                   className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-primary-600"
-                >
-                  带着此配置打开 DeepSeek Harness
-                  <ArrowRight className="h-3.5 w-3.5" />
+                >{squareText('ui_8c54be578dbf')}<ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>

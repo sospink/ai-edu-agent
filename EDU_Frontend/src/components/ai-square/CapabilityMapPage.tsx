@@ -1,3 +1,4 @@
+import { useSquareCatalog, squareText } from '@/data/squareLocale';
 import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
@@ -14,24 +15,22 @@ import {
   Sparkles,
   Wrench,
 } from 'lucide-react';
-import { getAgentHubSkillBySlug, MODEL_META } from '@/data/agentHubSkills';
-import {
-  CAPABILITY_LAYERS,
-  CAPABILITY_TRACKS,
-  getEcosystemToolById,
-} from '@/data/aiSquareEcosystem';
+
+
 import { api } from '@/services/api';
 import { authService } from '@/services/auth';
 import type { CapabilityNode, CapabilityTrackId } from '@/types/aiSquareEcosystem';
 import { SkillIcon } from './SkillIcon';
 
 const CapabilityMapPage: React.FC = () => {
+  const { squareLocale, getAgentHubSkillBySlug, MODEL_META, CAPABILITY_LAYERS, CAPABILITY_TRACKS, getEcosystemToolById } = useSquareCatalog();
+
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const allNodes = useMemo(
     () => CAPABILITY_LAYERS.flatMap((layer) => layer.nodes),
-    []
+    [CAPABILITY_LAYERS]
   );
 
   const initialLayerId = searchParams.get('layer');
@@ -70,7 +69,7 @@ const CapabilityMapPage: React.FC = () => {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [squareLocale]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -83,7 +82,7 @@ const CapabilityMapPage: React.FC = () => {
 
   const selectedLayer = useMemo(
     () => CAPABILITY_LAYERS.find((l) => l.id === selectedNode.layerId) || CAPABILITY_LAYERS[0],
-    [selectedNode.layerId]
+    [selectedNode.layerId, CAPABILITY_LAYERS]
   );
 
   const handleSelectNode = (node: CapabilityNode) => {
@@ -107,7 +106,7 @@ const CapabilityMapPage: React.FC = () => {
       selectedNode.recommendedToolIds
         .map((id) => getEcosystemToolById(id))
         .filter((tool): tool is NonNullable<typeof tool> => Boolean(tool)),
-    [selectedNode.recommendedToolIds]
+    [selectedNode.recommendedToolIds, squareLocale]
   );
 
   const linkedSkills = useMemo(
@@ -115,7 +114,7 @@ const CapabilityMapPage: React.FC = () => {
       selectedNode.relatedSkillSlugs
         .map((slug) => getAgentHubSkillBySlug(slug))
         .filter((skill): skill is NonNullable<typeof skill> => Boolean(skill)),
-    [selectedNode.relatedSkillSlugs]
+    [selectedNode.relatedSkillSlugs, squareLocale]
   );
 
   const activeTrackMeta =
@@ -140,17 +139,13 @@ const CapabilityMapPage: React.FC = () => {
               to="/ai-square"
               className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-slate-600 shadow-sm transition hover:border-slate-300 hover:bg-white hover:text-slate-900"
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              返回 AI 广场
-            </Link>
+              <ArrowLeft className="h-3.5 w-3.5" />{squareText('ui_1e5a52b7a7e4')}</Link>
             <span className="text-slate-300">/</span>
-            <span className="font-semibold text-slate-800">AI Agent 能力地图</span>
+            <span className="font-semibold text-slate-800">{squareText('ui_2ec2bac6b980')}</span>
           </div>
 
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/80 px-3.5 py-1 text-xs font-semibold text-emerald-700">
-            <MapIcon className="h-3.5 w-3.5" />
-            5 大能力层 · {allNodes.length} 个核心能力节点 · 全站课程与 Skill 联动
-          </div>
+            <MapIcon className="h-3.5 w-3.5" />{squareText('ui_501b29e0dc83')}{allNodes.length}{squareText('ui_03a255be0b0b')}</div>
         </div>
 
         {/* 顶部标题 + 路线切换卡 */}
@@ -161,22 +156,17 @@ const CapabilityMapPage: React.FC = () => {
                 <Layers className="h-3.5 w-3.5 text-primary-600" />
                 Agent Engineer Capability Atlas
               </div>
-              <h1 className="mt-4 text-3xl font-black tracking-tight text-slate-900 md:text-5xl">
-                AI Agent 能力地图
-              </h1>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 md:text-base">
-                对齐平台 5 门核心实训课程与行业真实技术栈。点击任意能力节点，右侧即刻展开
-                <span className="font-semibold text-slate-800"> 掌握标准</span>、
-                <span className="font-semibold text-slate-800"> 推荐工具</span>、
-                <span className="font-semibold text-slate-800"> 可试玩 Skill</span> 与
-                <span className="font-semibold text-slate-800"> 对应课程入口</span>。
+              <h1 className="mt-4 text-3xl font-black tracking-tight text-slate-900 md:text-5xl">{squareText('ui_2ec2bac6b980')}</h1>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600 md:text-base">{squareText('ui_c4cac457bfcf')}<span className="font-semibold text-slate-800">{squareText('ui_0db654499b6d')}</span>{squareLocale === 'zh-CN' ? '、' : ', '}
+                <span className="font-semibold text-slate-800">{squareText('ui_73fdb059faa0')}</span>{squareLocale === 'zh-CN' ? '、' : ', '}
+                <span className="font-semibold text-slate-800">{squareText('ui_f3340c0bcfd0')}</span>{squareText('ui_de1d5dd076fb')}<span className="font-semibold text-slate-800">{squareText('ui_34a4bcddf6fa')}</span>{squareLocale === 'zh-CN' ? '。' : '.'}
               </p>
             </div>
 
             {hasProgressData && (
               <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-xs text-emerald-800">
-                <div className="font-bold">已同步你的个人课程学习进度</div>
-                <div className="mt-0.5 text-emerald-700/90">各层级右上角将实时显示对应课程完成度</div>
+                <div className="font-bold">{squareText('ui_4725b47da58a')}</div>
+                <div className="mt-0.5 text-emerald-700/90">{squareText('ui_76320f0969fb')}</div>
               </div>
             )}
           </div>
@@ -184,9 +174,7 @@ const CapabilityMapPage: React.FC = () => {
           {/* 成长方向高亮切换器 */}
           <div className="mt-6 border-t border-slate-100 pt-5">
             <div className="mb-3 flex items-center gap-2 text-xs font-bold text-slate-500">
-              <Compass className="h-4 w-4 text-primary-600" />
-              按目标方向高亮推荐路径：
-            </div>
+              <Compass className="h-4 w-4 text-primary-600" />{squareText('ui_f728d265eecd')}</div>
             <div className="flex flex-wrap gap-2">
               {CAPABILITY_TRACKS.map((track) => {
                 const isActive = activeTrack === track.id;
@@ -271,7 +259,7 @@ const CapabilityMapPage: React.FC = () => {
                                 : 'bg-slate-100 text-slate-500'
                             }`}
                           >
-                            {progress >= 100 ? '已掌握 100%' : progress > 0 ? `学习中 ${progress}%` : '未开始'}
+                            {progress >= 100 ? squareText('ui_597a974c0ad9') : progress > 0 ? squareText('ui_668b81653b3c', { v0: progress }) : squareText('ui_f6e0d6919f8e')}
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-1 rounded-full bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-500">
@@ -353,9 +341,7 @@ const CapabilityMapPage: React.FC = () => {
               {/* 掌握标准 */}
               <div className="mt-5 rounded-2xl border border-emerald-100 bg-emerald-50/50 p-4">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-800">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                  能力掌握标准
-                </div>
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />{squareText('ui_22059e66e2a3')}</div>
                 <ul className="mt-2.5 space-y-2">
                   {selectedNode.masteryCriteria.map((criterion, idx) => (
                     <li key={idx} className="flex items-start gap-2 text-xs leading-relaxed text-emerald-950/85">
@@ -370,9 +356,7 @@ const CapabilityMapPage: React.FC = () => {
               {linkedSkills.length > 0 && (
                 <div className="mt-5">
                   <div className="mb-2.5 flex items-center gap-1.5 text-xs font-bold text-slate-700">
-                    <Sparkles className="h-3.5 w-3.5 text-primary-600" />
-                    关联 Skills（点击进 DeepSeek Harness 实操）
-                  </div>
+                    <Sparkles className="h-3.5 w-3.5 text-primary-600" />{squareText('ui_b8bdea3f06c6')}</div>
                   <div className="space-y-2">
                     {linkedSkills.map((skill) => (
                       <button
@@ -408,9 +392,7 @@ const CapabilityMapPage: React.FC = () => {
               {linkedTools.length > 0 && (
                 <div className="mt-5">
                   <div className="mb-2.5 flex items-center gap-1.5 text-xs font-bold text-slate-700">
-                    <Wrench className="h-3.5 w-3.5 text-slate-500" />
-                    推荐配套生态工具
-                  </div>
+                    <Wrench className="h-3.5 w-3.5 text-slate-500" />{squareText('ui_63165e95e7a1')}</div>
                   <div className="flex flex-wrap gap-2">
                     {linkedTools.map((tool) => (
                       <a
@@ -435,8 +417,7 @@ const CapabilityMapPage: React.FC = () => {
                   onClick={() => navigate('/study')}
                   className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-primary-600"
                 >
-                  <BookOpen className="h-4 w-4" />
-                  去学习中心修读《{selectedNode.relatedCourseTitle}》
+                  <BookOpen className="h-4 w-4 shrink-0" />{squareText('ui_2db3dfc1d9ca')}{selectedNode.relatedCourseTitle}{squareLocale === 'zh-CN' ? '》' : ''}
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </div>

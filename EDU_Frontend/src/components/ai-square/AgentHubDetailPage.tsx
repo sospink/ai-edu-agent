@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import { useSquareCatalog, squareText } from '@/data/squareLocale';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -11,14 +12,7 @@ import {
   Play,
   Sparkles,
 } from 'lucide-react';
-import {
-  AGENT_HUB_SKILLS,
-  buildSkillMarkdown,
-  DIFFICULTY_META,
-  getAgentHubSkillBySlug,
-  KIND_META,
-  MODEL_META,
-} from '@/data/agentHubSkills';
+import { buildSkillMarkdown } from '@/data/agentHubSkills';
 import type { AgentHubSkill, SkillDemoPreset } from '@/types/agentHub';
 import { copyText } from '@/utils/clipboard';
 import { SkillAnatomyPanel } from './SkillAnatomyPanel';
@@ -38,6 +32,8 @@ function buildInitialInputs(skill: AgentHubSkill): Record<string, string> {
 }
 
 const AgentHubDetailPage: React.FC = () => {
+  const { squareLocale, AGENT_HUB_SKILLS, DIFFICULTY_META, getAgentHubSkillBySlug, KIND_META, MODEL_META } = useSquareCatalog();
+
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -52,6 +48,20 @@ const AgentHubDetailPage: React.FC = () => {
     skill ? buildInitialInputs(skill) : {}
   );
   const [copiedSkillMd, setCopiedSkillMd] = useState(false);
+  const previousSkill = useRef(skill);
+
+  // 切语言只更新未改动的示例字段，保留学生自己的输入。
+  useEffect(() => {
+    const previous = previousSkill.current;
+    if (skill && previous && skill.slug === previous.slug && skill !== previous) {
+      const before = buildInitialInputs(previous);
+      const after = buildInitialInputs(skill);
+      setInputValues(values => Object.fromEntries(Object.entries(values).map(
+        ([key, value]) => [key, value === before[key] ? after[key] ?? value : value],
+      )));
+    }
+    previousSkill.current = skill;
+  }, [skill]);
 
   useEffect(() => {
     if (skill) {
@@ -81,16 +91,14 @@ const AgentHubDetailPage: React.FC = () => {
     return (
       <div className="min-h-screen bg-[#f7f9fc] px-6 py-24 text-center">
         <div className="mx-auto max-w-md rounded-3xl border border-slate-200 bg-white p-10 shadow-sm">
-          <h2 className="text-xl font-bold text-slate-900">未找到对应的 Agent Skill</h2>
-          <p className="mt-2 text-sm text-slate-500">该 Skill 可能已下线或链接有误，请返回 Agent Hub 重新选择。</p>
+          <h2 className="text-xl font-bold text-slate-900">{squareText('ui_ed952154f921')}</h2>
+          <p className="mt-2 text-sm text-slate-500">{squareText('ui_37ee8b08c626')}</p>
           <button
             type="button"
             onClick={() => navigate('/ai-square/hub')}
             className="mt-6 inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-600"
           >
-            <ArrowLeft className="h-4 w-4" />
-            返回 Agent Hub
-          </button>
+            <ArrowLeft className="h-4 w-4" />{squareText('ui_01fb7d330544')}</button>
         </div>
       </div>
     );
@@ -134,13 +142,9 @@ const AgentHubDetailPage: React.FC = () => {
             to="/ai-square/hub"
             className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white/85 px-3.5 py-1.5 font-semibold text-slate-600 shadow-sm transition hover:bg-white hover:text-slate-900"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            返回 Agent Hub
-          </Link>
+            <ArrowLeft className="h-3.5 w-3.5" />{squareText('ui_01fb7d330544')}</Link>
           <span className="text-slate-300">/</span>
-          <Link to="/ai-square" className="hover:text-slate-800">
-            AI 广场
-          </Link>
+          <Link to="/ai-square" className="hover:text-slate-800">{squareText('ui_61fa78c6f68d')}</Link>
           <span className="text-slate-300">/</span>
           <span className="font-semibold text-slate-800">{skill.name}</span>
         </div>
@@ -162,8 +166,7 @@ const AgentHubDetailPage: React.FC = () => {
                   <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${kindMeta.className}`}>
                     {kindMeta.label}
                   </span>
-                  <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${diffMeta.className}`}>
-                    难度：{diffMeta.label}
+                  <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${diffMeta.className}`}>{squareText('ui_225e5d20c5cf')}{diffMeta.label}
                   </span>
                 </div>
                 <h1 className="mt-2.5 text-2xl font-black tracking-tight text-slate-900 md:text-3xl">
@@ -182,15 +185,14 @@ const AgentHubDetailPage: React.FC = () => {
                 className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50"
               >
                 {copiedSkillMd ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
-                {copiedSkillMd ? '已复制 SKILL.md' : '复制 SKILL.md'}
+                {copiedSkillMd ? squareText('ui_926f29dadaa6') : squareText('ui_a068e0e4d2ae')}
               </button>
               <button
                 type="button"
                 onClick={() => navigate('/study')}
                 className="inline-flex items-center gap-1.5 rounded-full bg-primary-50 px-4 py-2 text-xs font-semibold text-primary-700 transition hover:bg-primary-100"
               >
-                <BookOpen className="h-3.5 w-3.5" />
-                关联课程：{skill.relatedCourseTitle}
+                <BookOpen className="h-3.5 w-3.5" />{squareText('ui_662e7ce48cd9')}{skill.relatedCourseTitle}
               </button>
             </div>
           </div>
@@ -199,9 +201,9 @@ const AgentHubDetailPage: React.FC = () => {
           <div className="mt-6 flex flex-wrap gap-2 border-t border-slate-100 pt-5">
             {(
               [
-                { id: 'playground', label: '1. 立即试玩 Playground', icon: Play },
-                { id: 'anatomy', label: '2. 原理拆解 X-Ray', icon: Layers },
-                { id: 'reproduce', label: '3. 复现与导出', icon: Code2 },
+                { id: 'playground', label: squareText('ui_7405d40feb44'), icon: Play },
+                { id: 'anatomy', label: squareText('ui_31647ddd5371'), icon: Layers },
+                { id: 'reproduce', label: squareText('ui_a693fa9caeaa'), icon: Code2 },
               ] as const
             ).map((tab) => {
               const Icon = tab.icon;
@@ -248,14 +250,12 @@ const AgentHubDetailPage: React.FC = () => {
             <div className="mb-5 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Sparkles className="h-4 w-4 text-primary-600" />
-                <h2 className="text-lg font-bold text-slate-900">继续探索其他热门 Skill</h2>
+                <h2 className="text-lg font-bold text-slate-900">{squareText('ui_dab22b942416')}</h2>
               </div>
               <Link
                 to="/ai-square/hub"
                 className="inline-flex items-center gap-1 text-xs font-semibold text-primary-600 hover:text-primary-700"
-              >
-                查看全部 {AGENT_HUB_SKILLS.length} 个
-                <ArrowRight className="h-3.5 w-3.5" />
+              >{squareText('ui_fa2ff3c379a7')}{AGENT_HUB_SKILLS.length}{squareText('ui_3a116815bc9d')}<ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
 

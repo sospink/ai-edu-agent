@@ -1,3 +1,4 @@
+import { useSquareCatalog, squareText } from '@/data/squareLocale';
 import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
@@ -12,17 +13,13 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import {
-  AGENT_HUB_CATEGORIES,
-  AGENT_HUB_SKILLS,
-  DIFFICULTY_META,
-  KIND_META,
-  MODEL_META,
-} from '@/data/agentHubSkills';
+
 import type { AgentHubCategory, RecommendedModel, SkillKind } from '@/types/agentHub';
 import { SkillIcon } from './SkillIcon';
 
 const AgentHubPage: React.FC = () => {
+  const { squareLocale, skillSearchText, AGENT_HUB_CATEGORIES, AGENT_HUB_SKILLS, DIFFICULTY_META, KIND_META, MODEL_META } = useSquareCatalog();
+
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -59,12 +56,13 @@ const AgentHubPage: React.FC = () => {
         skill.description,
         skill.relatedCourseTitle,
         ...skill.tags,
+        skillSearchText(skill.slug),
       ]
         .join(' ')
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [activeCategory, activeModel, activeKind, query]);
+  }, [activeCategory, activeModel, activeKind, query, AGENT_HUB_SKILLS]);
 
   const hasActiveFilters =
     activeCategory !== 'all' || activeModel !== 'all' || activeKind !== 'all' || query.trim() !== '';
@@ -92,17 +90,14 @@ const AgentHubPage: React.FC = () => {
               to="/ai-square"
               className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-slate-600 shadow-sm transition hover:border-slate-300 hover:bg-white hover:text-slate-900"
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              返回 AI 广场
-            </Link>
+              <ArrowLeft className="h-3.5 w-3.5" />{squareText('ui_1e5a52b7a7e4')}</Link>
             <span className="text-slate-300">/</span>
             <span className="font-semibold text-slate-800">Agent Hub</span>
           </div>
 
           <div className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50/80 px-3.5 py-1 text-xs font-semibold text-blue-700">
             <Sparkles className="h-3.5 w-3.5" />
-            {AGENT_HUB_CATEGORIES.length - 1} 类场景 · {AGENT_HUB_SKILLS.length} 个教学 Skill
-          </div>
+            {AGENT_HUB_CATEGORIES.length - 1}{squareText('ui_e8903836c74d')}{AGENT_HUB_SKILLS.length}{squareText('ui_3f05692db239')}</div>
         </div>
 
         {/* 顶部标题 + 搜索区 */}
@@ -116,11 +111,8 @@ const AgentHubPage: React.FC = () => {
               <h1 className="mt-4 text-3xl font-black tracking-tight text-slate-900 md:text-5xl">
                 Agent Hub
               </h1>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 md:text-base">
-                面向教学与实训的标准化 AI Skill 工坊：每个 Skill 都支持
-                <span className="font-semibold text-slate-800"> 一键试玩演示</span>、
-                <span className="font-semibold text-slate-800"> System Prompt 透明拆解</span> 与
-                <span className="font-semibold text-slate-800"> 导出 SKILL.md / Python 代码复现</span>。
+              <p className="mt-3 text-sm leading-relaxed text-slate-600 md:text-base">{squareText('ui_0e4b88429875')}<span className="font-semibold text-slate-800">{squareText('ui_290ebd6c9465')}</span>{squareLocale === 'zh-CN' ? '、' : ', '}
+                <span className="font-semibold text-slate-800">{squareText('ui_6eb11b75d4b5')}</span>{squareText('ui_de1d5dd076fb')}<span className="font-semibold text-slate-800">{squareText('ui_f1c096ed5920')}</span>{squareLocale === 'zh-CN' ? '。' : '.'}
               </p>
             </div>
 
@@ -132,7 +124,7 @@ const AgentHubPage: React.FC = () => {
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="搜索 Skill、场景、标签或关联课程…"
+                  placeholder={squareText('ui_42c30f4bdd72')}
                   className="h-full w-full bg-transparent px-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none"
                 />
                 {query && (
@@ -140,7 +132,7 @@ const AgentHubPage: React.FC = () => {
                     type="button"
                     onClick={() => setQuery('')}
                     className="mr-3 rounded-full p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
-                    aria-label="清空搜索"
+                    aria-label={squareText('ui_b6f00afa6537')}
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -185,15 +177,13 @@ const AgentHubPage: React.FC = () => {
           <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-400">
-                <Cpu className="h-3.5 w-3.5" />
-                推荐模型：
-              </span>
+                <Cpu className="h-3.5 w-3.5" />{squareText('ui_5fd9fdf6e591')}</span>
               {(['all', 'deepseek-r1', 'deepseek-v3'] as const).map((modelKey) => {
                 const active = activeModel === modelKey;
                 const label =
                   modelKey === 'all'
-                    ? '全部'
-                    : `${MODEL_META[modelKey].label}（${modelKey === 'deepseek-r1' ? '深度推理' : '极速'}）`;
+                    ? squareText('ui_5c55a67935af')
+                    : `${MODEL_META[modelKey].label} (${modelKey === 'deepseek-r1' ? squareText('ui_c85ff4d4852f') : squareText('ui_89bc4cb34d02')})`;
                 return (
                   <button
                     key={modelKey}
@@ -211,12 +201,10 @@ const AgentHubPage: React.FC = () => {
               })}
 
               <span className="ml-2 inline-flex items-center gap-1 text-xs font-semibold text-slate-400">
-                <Layers className="h-3.5 w-3.5" />
-                形态：
-              </span>
+                <Layers className="h-3.5 w-3.5" />{squareText('ui_19eeeae45113')}</span>
               {(['all', 'prompt', 'workflow', 'mcp'] as const).map((kindKey) => {
                 const active = activeKind === kindKey;
-                const label = kindKey === 'all' ? '全部' : KIND_META[kindKey].label;
+                const label = kindKey === 'all' ? squareText('ui_5c55a67935af') : KIND_META[kindKey].label;
                 return (
                   <button
                     key={kindKey}
@@ -235,18 +223,14 @@ const AgentHubPage: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-3 text-xs text-slate-500">
-              <span>
-                共 <strong className="text-slate-800">{filteredSkills.length}</strong> 个结果
-              </span>
+              <span>{squareText('ui_76e547a8fa54')}<strong className="text-slate-800">{filteredSkills.length}</strong>{squareText('ui_f8b3cb4796d2')}</span>
               {hasActiveFilters && (
                 <button
                   type="button"
                   onClick={resetFilters}
                   className="inline-flex items-center gap-1 font-semibold text-primary-600 hover:text-primary-700"
                 >
-                  <RotateCcw className="h-3.5 w-3.5" />
-                  重置筛选
-                </button>
+                  <RotateCcw className="h-3.5 w-3.5" />{squareText('ui_13a431e59b65')}</button>
               )}
             </div>
           </div>
@@ -258,16 +242,14 @@ const AgentHubPage: React.FC = () => {
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
               <Search className="h-6 w-6" />
             </div>
-            <h3 className="mt-4 text-lg font-bold text-slate-800">没有找到匹配的 Skill</h3>
-            <p className="mt-1.5 text-sm text-slate-500">试试切换分类、模型筛选，或清空搜索关键词</p>
+            <h3 className="mt-4 text-lg font-bold text-slate-800">{squareText('ui_bc9c7c92edca')}</h3>
+            <p className="mt-1.5 text-sm text-slate-500">{squareText('ui_b715a941e097')}</p>
             <button
               type="button"
               onClick={resetFilters}
               className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800"
             >
-              <RotateCcw className="h-4 w-4" />
-              查看全部 Skill
-            </button>
+              <RotateCcw className="h-4 w-4" />{squareText('ui_67bf56792925')}</button>
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -328,8 +310,7 @@ const AgentHubPage: React.FC = () => {
                   {/* 课程关联条 */}
                   <div className="mt-4 flex items-center gap-1.5 rounded-xl bg-slate-50/90 px-3 py-2 text-xs text-slate-500">
                     <BookOpen className="h-3.5 w-3.5 shrink-0 text-primary-500" />
-                    <span className="truncate">
-                      关联课程：<strong className="font-semibold text-slate-700">{skill.relatedCourseTitle}</strong>
+                    <span className="truncate">{squareText('ui_662e7ce48cd9')}<strong className="font-semibold text-slate-700">{skill.relatedCourseTitle}</strong>
                     </span>
                   </div>
 
@@ -342,9 +323,7 @@ const AgentHubPage: React.FC = () => {
                         navigate(`/ai-square/hub/${skill.slug}?tab=anatomy`);
                       }}
                       className="rounded-full px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
-                    >
-                      原理拆解
-                    </button>
+                    >{squareText('ui_9a2d83b29c6b')}</button>
                     <button
                       type="button"
                       onClick={(e) => {
@@ -352,9 +331,7 @@ const AgentHubPage: React.FC = () => {
                         navigate(`/ai-square/hub/${skill.slug}?tab=playground`);
                       }}
                       className="inline-flex items-center gap-1 rounded-full bg-slate-900 px-4 py-1.5 text-xs font-semibold text-white transition group-hover:bg-primary-600"
-                    >
-                      立即试玩
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    >{squareText('ui_c4dcd33ec797')}<ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                     </button>
                   </div>
                 </motion.article>

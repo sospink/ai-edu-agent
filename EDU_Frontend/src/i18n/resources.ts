@@ -1,9 +1,12 @@
 import { enUserResources, zhUserResources } from './userResources';
 import { enStaffResources, zhStaffResources } from './staffResources';
 import { enMarketingResources, zhMarketingResources } from './marketingResources';
+import zhSquare from './square.zh-CN.json';
+import enSquare from './square.en-US.json';
 
 export const resources = {
   'zh-CN': {
+    square: zhSquare,
     common: {
       language: {
         zh: '中文',
@@ -230,6 +233,7 @@ export const resources = {
     marketing: zhMarketingResources,
   },
   'en-US': {
+    square: enSquare,
     common: {
       language: {
         zh: '中文',

@@ -1,3 +1,4 @@
+import { getCurrentLocale } from '@/i18n';
 import type {
   AgentHubCategory,
   AgentHubSkill,
@@ -2502,18 +2503,21 @@ export function getFeaturedAgentHubSkills(): AgentHubSkill[] {
 export function assembleUserPrompt(skill: AgentHubSkill, values: Record<string, string>): string {
   return skill.userPromptTemplate.replace(/\{\{(\w+)\}\}/g, (_, key: string) => {
     const val = (values[key] || '').trim();
-    return val || '（未填写）';
+    const field = skill.inputs.find(item => item.key === key);
+    return field?.options?.find(option => option.value === val)?.label || val ||
+      (getCurrentLocale() === 'zh-CN' ? '（未填写）' : '(not provided)');
   });
 }
 
 /** 导出严格兼容 @deepseek-ai/dsh-skill 官方规范的 SKILL.md 文件内容 */
 export function buildSkillMarkdown(skill: AgentHubSkill): string {
+  const zh = getCurrentLocale() === 'zh-CN';
   const inputLines = skill.inputs
-    .map((f) => `- \`${f.key}\`（${f.label}${f.required ? '，必填' : '，可选'}）：${f.placeholder || f.defaultValue || ''}`)
+    .map((f) => `- \`${f.key}\` (${f.label}, ${f.required ? (zh ? '必填' : 'required') : (zh ? '可选' : 'optional')}): ${f.placeholder || f.options?.find(option => option.value === f.defaultValue)?.label || f.defaultValue || ''}`)
     .join('\n');
 
   const safeDesc = skill.tagline.replace(/"/g, '\\"');
-  const safeWhen = `当用户需要进行「${skill.name}」（关联课程：${skill.relatedCourseTitle}）或输入 /${skill.slug} 时触发。`.replace(
+  const safeWhen = (zh ? `当用户需要进行「${skill.name}」（关联课程：${skill.relatedCourseTitle}）或输入 /${skill.slug} 时触发。` : `Use when the user requests ${skill.name} (course: ${skill.relatedCourseTitle}) or enters /${skill.slug}.`).replace(
     /"/g,
     '\\"'
   );
@@ -2528,15 +2532,15 @@ whenToUse: "${safeWhen}"
 
 > ${skill.description}
 
-## 执行指令（System Instructions）
+## ${zh ? '执行指令（System Instructions）' : 'System Instructions'}
 
 ${skill.systemPrompt}
 
-## 推荐输入参数说明
+## ${zh ? '推荐输入参数说明' : 'Input Parameters'}
 
 ${inputLines}
 
-## 用户输入模板参考
+## ${zh ? '用户输入模板参考' : 'User Prompt Template'}
 
 \`\`\`markdown
 ${skill.userPromptTemplate}
@@ -2565,7 +2569,7 @@ export function buildPythonSnippet(skill: AgentHubSkill, values: Record<string, 
   return `import os
 from openai import OpenAI
 
-# 支持 DeepSeek 官方接口（https://api.deepseek.com）或阿里云百炼兼容模式
+# OpenAI-compatible API; configure the endpoint for your provider.
 client = OpenAI(
     api_key=os.environ.get("DEEPSEEK_API_KEY", "YOUR_API_KEY"),
     base_url="https://api.deepseek.com",
@@ -2582,7 +2586,7 @@ response = client.chat.completions.create(
 
 for chunk in response:
     delta = chunk.choices[0].delta
-    # DeepSeek-R1 推理模型会返回 reasoning_content
+    # Some reasoning models return reasoning_content.
     reasoning = getattr(delta, "reasoning_content", None)
     if reasoning:
         print(reasoning, end="", flush=True)

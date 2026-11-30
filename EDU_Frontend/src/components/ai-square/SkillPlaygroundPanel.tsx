@@ -1,3 +1,4 @@
+import { useSquareCatalog, squareText } from '@/data/squareLocale';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -12,7 +13,7 @@ import {
   Square,
   Terminal,
 } from 'lucide-react';
-import { assembleUserPrompt, MODEL_META } from '@/data/agentHubSkills';
+import { assembleUserPrompt } from '@/data/agentHubSkills';
 import type { AgentHubSkill, SkillDemoPreset } from '@/types/agentHub';
 import { copyText } from '@/utils/clipboard';
 import { ToolbarSelect } from '@/components/common/ToolbarControls';
@@ -82,6 +83,8 @@ export const SkillPlaygroundPanel: React.FC<SkillPlaygroundPanelProps> = ({
   onApplyPreset,
   onJumpToTab,
 }) => {
+  const { squareLocale, MODEL_META } = useSquareCatalog();
+
   const modelMeta = MODEL_META[skill.recommendedModel];
   const [showAssembled, setShowAssembled] = useState(false);
   const [reasoningExpanded, setReasoningExpanded] = useState(true);
@@ -132,7 +135,7 @@ export const SkillPlaygroundPanel: React.FC<SkillPlaygroundPanelProps> = ({
     setStreamedReasoning('');
     setStreamedOutput('');
     setRunModeLabel('idle');
-  }, [skill.slug]);
+  }, [skill.slug, squareLocale]);
 
   const startSimulatedStream = (reasoning: string, output: string, mode: 'preset-demo' | 'custom-assembly') => {
     stopStreaming();
@@ -173,19 +176,7 @@ export const SkillPlaygroundPanel: React.FC<SkillPlaygroundPanelProps> = ({
     }
 
     // 自定义输入：前端尚未绑定在线 DeepSeek API 代理时，透明输出“已拼装的可直接运行提示词包”并指引去复现/演示
-    const customOutput = `### 已为你拼装好面向 \`${modelMeta.label}\` 的完整运行请求
-
-> 当前环境处于**零 Token 演示模式**（尚未开启公网 DeepSeek 实时代理）。你刚才修改的自定义输入已实时编译为标准 Prompt，可直接复制去 DeepSeek 官网或本平台 Lab 终端运行。
-
-#### 拼装后的 User Prompt
-\`\`\`markdown
-${assembledUserPrompt}
-\`\`\`
-
-#### 下一步建议
-1. 点击右上角 **「复制完整 Prompt」**，直接粘贴到 [DeepSeek 对话页](https://chat.deepseek.com/) 即可获得实时推理结果；
-2. 切换到上方 **「复现与扩展」** 标签页，直接获取已填好你刚才输入的 **Python / cURL 调用脚本**；
-3. 或点击左侧 **「一键填入示例」**，体验本 Skill 内置的完整 ${modelMeta.label} 演示输出。`;
+    const customOutput = squareText('ui_cac66078b71b', { v0: modelMeta.label, v1: assembledUserPrompt, v2: modelMeta.label });
 
     startSimulatedStream('', customOutput, 'custom-assembly');
   };
@@ -214,8 +205,8 @@ ${assembledUserPrompt}
       <div className="lg:col-span-5">
         <div className="rounded-3xl border border-white/70 bg-white/85 p-6 shadow-[0_8px_28px_rgba(15,23,42,0.05)] backdrop-blur-md">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-base font-bold text-slate-900">输入参数配置</h3>
-            <span className="text-xs font-medium text-slate-400">支持一键填入示例</span>
+            <h3 className="text-base font-bold text-slate-900">{squareText('ui_7832aa4b7cba')}</h3>
+            <span className="text-xs font-medium text-slate-400">{squareText('ui_ca82d2a52170')}</span>
           </div>
 
           {/* 预设示例快捷胶囊 */}
@@ -251,6 +242,7 @@ ${assembledUserPrompt}
 
                 {field.type === 'select' && field.options ? (
                   <ToolbarSelect
+                    className="[&_[data-slot=trigger]]:px-4"
                     ariaLabel={field.label}
                     value={inputValues[field.key] ?? field.defaultValue ?? ''}
                     onChange={(value) => onInputChange(field.key, value)}
@@ -285,9 +277,7 @@ ${assembledUserPrompt}
               className="flex w-full items-center justify-between px-3.5 py-2.5 text-xs font-semibold text-slate-600 hover:text-slate-900"
             >
               <span className="inline-flex items-center gap-1.5">
-                <Terminal className="h-3.5 w-3.5 text-slate-400" />
-                查看实时拼装后的用户 Prompt
-              </span>
+                <Terminal className="h-3.5 w-3.5 text-slate-400" />{squareText('ui_68d6edd6f82b')}</span>
               {showAssembled ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
             </button>
             {showAssembled && (
@@ -307,9 +297,7 @@ ${assembledUserPrompt}
                 onClick={stopStreaming}
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-rose-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-rose-600/20 transition hover:bg-rose-700"
               >
-                <Square className="h-4 w-4 fill-current" />
-                停止输出
-              </button>
+                <Square className="h-4 w-4 fill-current" />{squareText('ui_4603355a7206')}</button>
             ) : (
               <button
                 type="button"
@@ -317,7 +305,7 @@ ${assembledUserPrompt}
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-primary-600/20 transition hover:bg-primary-700"
               >
                 <Play className="h-4 w-4 fill-current" />
-                {matchedPreset ? '运行演示 Skill' : '编译并预览运行包'}
+                {matchedPreset ? squareText('ui_b4a907cac98a') : squareText('ui_08515d79eb2e')}
               </button>
             )}
 
@@ -327,7 +315,7 @@ ${assembledUserPrompt}
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50"
             >
               {copiedPrompt ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
-              {copiedPrompt ? '已复制' : '复制完整 Prompt'}
+              {copiedPrompt ? squareText('ui_8f6f8d979c98') : squareText('ui_2e827746db9f')}
             </button>
           </div>
         </div>
@@ -343,9 +331,9 @@ ${assembledUserPrompt}
               </span>
               <span className="text-xs font-medium text-slate-500">
                 {runModeLabel === 'preset-demo'
-                  ? '预置演示模式 · 零 Token 消耗'
+                  ? squareText('ui_a0250df8304d')
                   : runModeLabel === 'custom-assembly'
-                  ? '自定义输入 · Prompt 组装预览'
+                  ? squareText('ui_00c15c64199d')
                   : modelMeta.hint}
               </span>
             </div>
@@ -357,7 +345,7 @@ ${assembledUserPrompt}
                 className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-600 transition hover:border-slate-300 hover:text-slate-900"
               >
                 {copiedOutput ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
-                {copiedOutput ? '已复制结果' : '复制结果'}
+                {copiedOutput ? squareText('ui_c4019b3affd1') : squareText('ui_b93a1c638ab1')}
               </button>
             )}
           </div>
@@ -368,20 +356,15 @@ ${assembledUserPrompt}
               <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-50 text-primary-600">
                 <Sparkles className="h-7 w-7" />
               </div>
-              <h4 className="mt-4 text-base font-bold text-slate-800">准备就绪，点击左侧「运行演示 Skill」</h4>
-              <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-500">
-                已自动载入第一组教学示例。点击运行即可查看{' '}
-                <strong className="text-slate-700">{modelMeta.label}</strong> 的结构化输出
-                {skill.recommendedModel === 'deepseek-r1' ? '与深度推理思考链' : ''}，也可以自由修改参数后一键导出调用代码。
-              </p>
+              <h4 className="mt-4 text-base font-bold text-slate-800">{squareText('ui_47f9a58012f2')}</h4>
+              <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-500">{squareText('ui_fc2f88504848')}{' '}
+                <strong className="text-slate-700">{modelMeta.label}</strong>{squareText('ui_6e3395d440ea')}{skill.recommendedModel === 'deepseek-r1' ? squareText('ui_074d80c2aa8d') : ''}{squareText('ui_0bcd7b4bbfae')}</p>
               <button
                 type="button"
                 onClick={handleRun}
                 className="mt-6 inline-flex items-center gap-2 rounded-full bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-600"
               >
-                <Play className="h-4 w-4 fill-current" />
-                立即运行示例
-              </button>
+                <Play className="h-4 w-4 fill-current" />{squareText('ui_3e04e9238344')}</button>
             </div>
           ) : (
             <div className="mt-4 flex-1 space-y-4 overflow-y-auto">
@@ -394,9 +377,7 @@ ${assembledUserPrompt}
                     className="flex w-full items-center justify-between px-4 py-2.5 text-xs font-bold text-violet-800"
                   >
                     <span className="inline-flex items-center gap-2">
-                      <Brain className="h-4 w-4 text-violet-600" />
-                      DeepSeek-R1 深度思考过程（Reasoning Trace）
-                    </span>
+                      <Brain className="h-4 w-4 text-violet-600" />{squareText('ui_3722f057b072')}</span>
                     {reasoningExpanded ? (
                       <ChevronDown className="h-4 w-4" />
                     ) : (
@@ -425,22 +406,18 @@ ${assembledUserPrompt}
 
           {/* 底部教学引导栏 */}
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 text-xs">
-            <span className="text-slate-500">想看懂它为什么能输出这么稳定？</span>
+            <span className="text-slate-500">{squareText('ui_84c9faf2d0f0')}</span>
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => onJumpToTab('anatomy')}
                 className="rounded-full bg-primary-50 px-3.5 py-1.5 font-semibold text-primary-700 transition hover:bg-primary-100"
-              >
-                去「原理拆解」逐行学习 →
-              </button>
+              >{squareText('ui_90cc42d62959')}</button>
               <button
                 type="button"
                 onClick={() => onJumpToTab('reproduce')}
                 className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 font-semibold text-slate-700 transition hover:border-slate-300"
-              >
-                拿代码去实训复现
-              </button>
+              >{squareText('ui_72aca7ffa76a')}</button>
             </div>
           </div>
         </div>

@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import ts from 'typescript';
+import { execFileSync } from 'node:child_process';
 
 const root = process.cwd();
 const strict = process.argv.includes('--strict');
@@ -62,7 +63,13 @@ const i18nDir = path.join(root, 'src/i18n');
 const userResources = loadTsModule(path.join(i18nDir, 'userResources.ts'));
 const staffResources = loadTsModule(path.join(i18nDir, 'staffResources.ts'));
 const marketingResources = loadTsModule(path.join(i18nDir, 'marketingResources.ts'));
-const { resources } = loadTsModule(path.join(i18nDir, 'resources.ts'), { './userResources': userResources, './staffResources': staffResources, './marketingResources': marketingResources });
+const { resources } = loadTsModule(path.join(i18nDir, 'resources.ts'), {
+  './userResources': userResources,
+  './staffResources': staffResources,
+  './marketingResources': marketingResources,
+  './square.zh-CN.json': JSON.parse(fs.readFileSync(path.join(i18nDir, 'square.zh-CN.json'), 'utf8')),
+  './square.en-US.json': JSON.parse(fs.readFileSync(path.join(i18nDir, 'square.en-US.json'), 'utf8')),
+});
 const zhKeys = flattenShape(resources['zh-CN']);
 const enKeys = flattenShape(resources['en-US']);
 const missingEn = [...zhKeys].filter((key) => !enKeys.has(key));
@@ -96,6 +103,12 @@ const scanRoots = scope === 'teacher'
 const excluded = new Set([
   path.join(root, 'src/components/docs/docManifest.ts'),
 ]);
+// 双语教学资源由专项检查验证完整性，不能按未迁移 UI 文案处理。
+if (scope === 'all') {
+  execFileSync(process.execPath, ['scripts/check-square-i18n.mjs'], { stdio: 'inherit' });
+  excluded.add(path.join(root, 'src/data/agentHubSkills.ts'));
+  excluded.add(path.join(root, 'src/data/aiSquareEcosystem.ts'));
+}
 const excludedDirectories = new Set([
   path.join(root, 'src/i18n'),
 ]);

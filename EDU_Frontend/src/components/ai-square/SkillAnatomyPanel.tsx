@@ -1,3 +1,4 @@
+import { useSquareCatalog, squareText } from '@/data/squareLocale';
 import React, { useEffect, useState } from 'react';
 import {
   AlertTriangle,
@@ -9,7 +10,7 @@ import {
   Lightbulb,
   Sparkles,
 } from 'lucide-react';
-import { ANATOMY_SECTION_META } from '@/data/agentHubSkills';
+
 import type { AgentHubSkill } from '@/types/agentHub';
 import { copyText } from '@/utils/clipboard';
 
@@ -18,6 +19,8 @@ interface SkillAnatomyPanelProps {
 }
 
 export const SkillAnatomyPanel: React.FC<SkillAnatomyPanelProps> = ({ skill }) => {
+  const { squareLocale, ANATOMY_SECTION_META } = useSquareCatalog();
+
   const [activeBlockId, setActiveBlockId] = useState<string>(skill.anatomyBlocks[0]?.id || '');
   const [showRawPrompt, setShowRawPrompt] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -25,7 +28,7 @@ export const SkillAnatomyPanel: React.FC<SkillAnatomyPanelProps> = ({ skill }) =
   useEffect(() => {
     setActiveBlockId(skill.anatomyBlocks[0]?.id || '');
     setShowRawPrompt(false);
-  }, [skill.slug, skill.anatomyBlocks]);
+  }, [skill.slug]);
 
   const activeIndex = Math.max(
     0,
@@ -48,10 +51,8 @@ export const SkillAnatomyPanel: React.FC<SkillAnatomyPanelProps> = ({ skill }) =
         <div className="rounded-3xl border border-white/70 bg-white/85 p-6 shadow-[0_8px_28px_rgba(15,23,42,0.05)] backdrop-blur-md">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
-              <h3 className="text-base font-bold text-slate-900">System Prompt / SKILL.md 透视拆解</h3>
-              <p className="mt-0.5 text-xs text-slate-500">
-                点击任意高亮模块，右侧同步查看设计意图与反面对比
-              </p>
+              <h3 className="text-base font-bold text-slate-900">{squareText('ui_8995b2043573')}</h3>
+              <p className="mt-0.5 text-xs text-slate-500">{squareText('ui_2961a1b0abf3')}</p>
             </div>
 
             <div className="flex items-center gap-2">
@@ -61,7 +62,7 @@ export const SkillAnatomyPanel: React.FC<SkillAnatomyPanelProps> = ({ skill }) =
                 className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-slate-300 hover:text-slate-900"
               >
                 <Code2 className="h-3.5 w-3.5" />
-                {showRawPrompt ? '返回分块拆解' : '查看完整原文'}
+                {showRawPrompt ? squareText('ui_20ea0d191399') : squareText('ui_664ef13ee293')}
               </button>
               <button
                 type="button"
@@ -69,7 +70,7 @@ export const SkillAnatomyPanel: React.FC<SkillAnatomyPanelProps> = ({ skill }) =
                 className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800"
               >
                 {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
-                {copied ? '已复制' : '复制 System Prompt'}
+                {copied ? squareText('ui_8f6f8d979c98') : squareText('ui_81e423d4db91')}
               </button>
             </div>
           </div>
@@ -133,24 +134,20 @@ export const SkillAnatomyPanel: React.FC<SkillAnatomyPanelProps> = ({ skill }) =
               >
                 {ANATOMY_SECTION_META[activeBlock.section].label}
               </span>
-              <span className="text-xs font-mono font-semibold text-slate-400">
-                模块 {activeIndex + 1} / {skill.anatomyBlocks.length}
+              <span className="text-xs font-mono font-semibold text-slate-400">{squareText('ui_b07e5088eafa')}{activeIndex + 1} / {skill.anatomyBlocks.length}
               </span>
             </div>
 
             <h4 className="mt-4 text-lg font-bold text-slate-900">{activeBlock.title}</h4>
 
             <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-primary-50 px-2.5 py-1 text-xs font-semibold text-primary-700">
-              <Sparkles className="h-3.5 w-3.5" />
-              工程知识点：{activeBlock.principleTag}
+              <Sparkles className="h-3.5 w-3.5" />{squareText('ui_ca4bde45d257')}{activeBlock.principleTag}
             </div>
 
             {/* 为什么这样写 */}
             <div className="mt-5 rounded-2xl border border-emerald-100 bg-emerald-50/50 p-4">
               <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-800">
-                <Lightbulb className="h-4 w-4 text-emerald-600" />
-                为什么这样设计？
-              </div>
+                <Lightbulb className="h-4 w-4 text-emerald-600" />{squareText('ui_4c6800b160d6')}</div>
               <p className="mt-2 text-sm leading-relaxed text-emerald-950/85">
                 {activeBlock.whyItWorks}
               </p>
@@ -159,9 +156,7 @@ export const SkillAnatomyPanel: React.FC<SkillAnatomyPanelProps> = ({ skill }) =
             {/* 反面对比 */}
             <div className="mt-4 rounded-2xl border border-amber-200/70 bg-amber-50/60 p-4">
               <div className="flex items-center gap-1.5 text-xs font-bold text-amber-800">
-                <AlertTriangle className="h-4 w-4 text-amber-600" />
-                反面对比：去掉这块会怎样？
-              </div>
+                <AlertTriangle className="h-4 w-4 text-amber-600" />{squareText('ui_9ae9ba03d3c6')}</div>
               <p className="mt-2 text-sm leading-relaxed text-amber-950/85">
                 {activeBlock.withoutIt}
               </p>
@@ -176,17 +171,13 @@ export const SkillAnatomyPanel: React.FC<SkillAnatomyPanelProps> = ({ skill }) =
                   onClick={() => setActiveBlockId(skill.anatomyBlocks[activeIndex - 1].id)}
                   className="inline-flex items-center gap-1 rounded-full border border-slate-200 px-3.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  <ChevronLeft className="h-4 w-4" />
-                  上一模块
-                </button>
+                  <ChevronLeft className="h-4 w-4" />{squareText('ui_957df6495390')}</button>
                 <button
                   type="button"
                   disabled={activeIndex >= skill.anatomyBlocks.length - 1}
                   onClick={() => setActiveBlockId(skill.anatomyBlocks[activeIndex + 1].id)}
                   className="inline-flex items-center gap-1 rounded-full bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  下一模块
-                  <ChevronRight className="h-4 w-4" />
+                >{squareText('ui_9762ac3072b5')}<ChevronRight className="h-4 w-4" />
                 </button>
               </div>
             )}

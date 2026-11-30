@@ -1,3 +1,4 @@
+import { useSquareCatalog, squareText } from '@/data/squareLocale';
 import React, { useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
@@ -16,20 +17,8 @@ import {
   Sparkles,
   Terminal,
 } from 'lucide-react';
-import {
-  AGENT_HUB_CATEGORIES,
-  AGENT_HUB_SKILLS,
-  ANATOMY_SECTION_META,
-  buildHarnessSlashCommands,
-  buildSkillMarkdown,
-  getAgentHubSkillBySlug,
-  MODEL_META,
-} from '@/data/agentHubSkills';
-import {
-  buildHarnessProviderYaml,
-  FOUNDATION_MODEL_GUIDES,
-  getFoundationModelById,
-} from '@/data/aiSquareEcosystem';
+import { buildHarnessSlashCommands, buildSkillMarkdown } from '@/data/agentHubSkills';
+import { buildHarnessProviderYaml } from '@/data/aiSquareEcosystem';
 import { copyText } from '@/utils/clipboard';
 import { SkillIcon } from './SkillIcon';
 import HarnessFrame from '@/components/study/HarnessFrame';
@@ -39,6 +28,8 @@ import { toolbarSelectClassNames, toolbarSelectItemClassNames } from '@/componen
 type SidebarTab = 'skill' | 'model' | 'anatomy';
 
 const DeepSeekHarnessPage: React.FC = () => {
+  const { squareLocale, AGENT_HUB_CATEGORIES, AGENT_HUB_SKILLS, ANATOMY_SECTION_META, getAgentHubSkillBySlug, MODEL_META, FOUNDATION_MODEL_GUIDES, getFoundationModelById } = useSquareCatalog();
+
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -47,7 +38,7 @@ const DeepSeekHarnessPage: React.FC = () => {
 
   const activeSkill = useMemo(
     () => (skillSlugParam ? getAgentHubSkillBySlug(skillSlugParam) : undefined) || AGENT_HUB_SKILLS[0],
-    [skillSlugParam]
+    [skillSlugParam, squareLocale]
   );
 
   const activeModel = useMemo(() => {
@@ -56,7 +47,7 @@ const DeepSeekHarnessPage: React.FC = () => {
       if (found) return found;
     }
     return FOUNDATION_MODEL_GUIDES[0]; // 默认 DeepSeek
-  }, [modelIdParam]);
+  }, [modelIdParam, squareLocale]);
 
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [sidebarTab, setSidebarTab] = useState<SidebarTab>(
@@ -110,15 +101,13 @@ const DeepSeekHarnessPage: React.FC = () => {
               to="/ai-square"
               className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-slate-300 hover:text-slate-900"
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              返回 AI 广场
-            </Link>
+              <ArrowLeft className="h-3.5 w-3.5" />{squareText('ui_1e5a52b7a7e4')}</Link>
 
             <div className="flex items-center gap-2">
               <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-900 text-white">
                 <Terminal className="h-4 w-4" />
               </span>
-              <h1 className="text-sm font-black text-slate-900 md:text-base">DeepSeek Harness 工作台</h1>
+              <h1 className="text-sm font-black text-slate-900 md:text-base">{squareText('ui_348e690cb140')}</h1>
             </div>
           </div>
 
@@ -134,7 +123,7 @@ const DeepSeekHarnessPage: React.FC = () => {
               ) : (
                 <PanelLeftOpen className="h-3.5 w-3.5" />
               )}
-              {sidebarOpen ? '收起装配栏' : '展开装配栏'}
+              {sidebarOpen ? squareText('ui_498a1123917c') : squareText('ui_c592a739837b')}
             </button>
           </div>
         </header>
@@ -148,9 +137,9 @@ const DeepSeekHarnessPage: React.FC = () => {
               <div className="grid grid-cols-3 gap-1 border-b border-slate-100 p-2">
                 {(
                   [
-                    { id: 'skill', label: 'Skill 装配', icon: Sparkles },
-                    { id: 'model', label: '模型配置', icon: Sliders },
-                    { id: 'anatomy', label: '原理速查', icon: Layers },
+                    { id: 'skill', label: squareText('ui_d7d2c1beeaa9'), icon: Sparkles },
+                    { id: 'model', label: squareText('ui_8cbcf741e727'), icon: Sliders },
+                    { id: 'anatomy', label: squareText('ui_899b38ce1281'), icon: Layers },
                   ] as const
                 ).map((tab) => {
                   const Icon = tab.icon;
@@ -179,18 +168,19 @@ const DeepSeekHarnessPage: React.FC = () => {
                   <>
                     {/* Skill 下拉切换 */}
                     <div>
-                      <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                        选择教学 Skill
-                      </label>
+                      <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-slate-400">{squareText('ui_e067053c067b')}</label>
                       <Select
-                        aria-label="选择教学 Skill"
+                        aria-label={squareText('ui_e067053c067b')}
                         selectedKeys={[activeSkill.slug]}
                         onSelectionChange={(keys) => {
                           const key = Array.from(keys)[0];
                           if (typeof key === 'string') handleSelectSkill(key);
                         }}
                         disallowEmptySelection
-                        classNames={toolbarSelectClassNames}
+                        classNames={{
+                          ...toolbarSelectClassNames,
+                          trigger: `${toolbarSelectClassNames.trigger} !px-4`,
+                        }}
                         listboxProps={{ itemClasses: {
                           ...toolbarSelectItemClassNames,
                           title: 'whitespace-normal break-words text-sm font-medium text-slate-700',
@@ -250,7 +240,7 @@ const DeepSeekHarnessPage: React.FC = () => {
                           ) : (
                             <Copy className="h-3 w-3" />
                           )}
-                          {copiedKey === 'slash' ? '已复制' : '复制触发词'}
+                          {copiedKey === 'slash' ? squareText('ui_8f6f8d979c98') : squareText('ui_4fcb4b09f422')}
                         </button>
                       </div>
 
@@ -264,17 +254,13 @@ const DeepSeekHarnessPage: React.FC = () => {
                           onClick={handleDownloadSkillMd}
                           className="inline-flex items-center gap-1 font-semibold text-slate-600 hover:text-primary-600"
                         >
-                          <Download className="h-3 w-3" />
-                          下载 SKILL.md
-                        </button>
+                          <Download className="h-3 w-3" />{squareText('ui_ac3b0ed1ccec')}</button>
                       </div>
                     </div>
 
                     {/* 一键测试提问 */}
                     <div>
-                      <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                        一键复制测试指令（粘贴到右侧 Harness）
-                      </div>
+                      <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">{squareText('ui_eecb1e19b763')}</div>
                       <div className="space-y-2.5">
                         {slashCommands.map((item, idx) => {
                           const key = `cmd-${idx}`;
@@ -295,7 +281,7 @@ const DeepSeekHarnessPage: React.FC = () => {
                                   ) : (
                                     <Copy className="h-3 w-3" />
                                   )}
-                                  {copiedKey === key ? '已复制' : '复制'}
+                                  {copiedKey === key ? squareText('ui_8f6f8d979c98') : squareText('ui_63d90d977348')}
                                 </button>
                               </div>
                               <pre className="mt-2 max-h-24 overflow-hidden whitespace-pre-wrap rounded-lg bg-slate-50 p-2 font-mono text-[11px] leading-relaxed text-slate-600">
@@ -314,9 +300,7 @@ const DeepSeekHarnessPage: React.FC = () => {
                         onClick={() => navigate(`/ai-square/hub/${activeSkill.slug}`)}
                         className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-primary-300 hover:bg-white hover:text-primary-700"
                       >
-                        <Play className="h-3.5 w-3.5" />
-                        打开离线模拟演示与完整拆解页
-                        <ArrowRight className="h-3.5 w-3.5" />
+                        <Play className="h-3.5 w-3.5" />{squareText('ui_99c3bf749943')}<ArrowRight className="h-3.5 w-3.5" />
                       </button>
                     </div>
                   </>
@@ -325,9 +309,7 @@ const DeepSeekHarnessPage: React.FC = () => {
                 {sidebarTab === 'model' && (
                   <>
                     <div>
-                      <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                        查看模型接入示例
-                      </label>
+                      <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-slate-400">{squareText('ui_22e3da30bd0f')}</label>
                       <div className="grid grid-cols-2 gap-2">
                         {FOUNDATION_MODEL_GUIDES.map((m) => {
                           const selected = m.id === activeModel.id;
@@ -353,8 +335,7 @@ const DeepSeekHarnessPage: React.FC = () => {
                     <div className="rounded-xl bg-slate-50/80 p-3.5 text-xs">
                       <div className="flex items-center gap-1.5 font-bold text-slate-800">
                         <Cpu className="h-3.5 w-3.5 text-primary-600" />
-                        {activeModel.name} · 适用实训
-                      </div>
+                        {activeModel.name}{squareText('ui_3bf7701ca5a4')}</div>
                       <p className="mt-1.5 leading-relaxed text-slate-600">{activeModel.bestForLabs}</p>
                       <div className="mt-2 flex flex-wrap gap-1">
                         {activeModel.strengthTags.map((tag) => (
@@ -370,9 +351,7 @@ const DeepSeekHarnessPage: React.FC = () => {
 
                     <div>
                       <div className="mb-1.5 flex items-center justify-between">
-                        <span className="text-[11px] font-bold text-slate-500">
-                          cordis.patch.yml Provider 配置
-                        </span>
+                        <span className="text-[11px] font-bold text-slate-500">{squareText('ui_fb65c4187cd0')}</span>
                         <button
                           type="button"
                           onClick={() => handleCopy('yaml', providerYaml)}
@@ -383,23 +362,20 @@ const DeepSeekHarnessPage: React.FC = () => {
                           ) : (
                             <Copy className="h-3.5 w-3.5" />
                           )}
-                          {copiedKey === 'yaml' ? '已复制' : '复制 YAML'}
+                          {copiedKey === 'yaml' ? squareText('ui_8f6f8d979c98') : squareText('ui_c29cc402eb04')}
                         </button>
                       </div>
                       <pre className="overflow-x-auto rounded-xl bg-[#0d1117] p-3 font-mono text-[11px] leading-relaxed text-slate-100">
                         {providerYaml}
                       </pre>
-                      <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
-                        此配置供独立部署参考。广场工作区使用平台管理员配置的模型。
-                      </p>
+                      <p className="mt-2 text-[11px] leading-relaxed text-slate-500">{squareText('ui_374309aee988')}</p>
                     </div>
                   </>
                 )}
 
                 {sidebarTab === 'anatomy' && (
                   <div className="space-y-3">
-                    <div className="text-xs text-slate-500">
-                      当前 Skill：<strong className="text-slate-800">{activeSkill.name}</strong>
+                    <div className="text-xs text-slate-500">{squareText('ui_ee773a58fa6e')}<strong className="text-slate-800">{activeSkill.name}</strong>
                     </div>
                     {activeSkill.anatomyBlocks.map((block) => {
                       const meta = ANATOMY_SECTION_META[block.section];
@@ -421,7 +397,7 @@ const DeepSeekHarnessPage: React.FC = () => {
                             {block.whyItWorks}
                           </p>
                           <p className="mt-1.5 rounded-lg bg-amber-50/70 px-2.5 py-1.5 text-[11px] leading-relaxed text-amber-900">
-                            <strong>不写会怎样：</strong>
+                            <strong>{squareText('ui_b5327c72070d')}</strong>
                             {block.withoutIt}
                           </p>
                         </div>
