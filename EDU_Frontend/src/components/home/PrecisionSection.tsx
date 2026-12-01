@@ -1,5 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import HomeReveal from './HomeReveal';
+import { motion, useReducedMotion } from 'framer-motion';
 
 const LOGO_ICON = '/home/platform-mark.png';
 const BACKGROUND = '/home/learning-journey.webp';
@@ -9,6 +11,7 @@ const STAGE_IDS = ['learn', 'build', 'verify', 'deliver'] as const;
 
 const PrecisionSection: React.FC = () => {
   const { t } = useTranslation('home');
+  const reducedMotion = useReducedMotion();
 
   return (
     <section
@@ -16,15 +19,19 @@ const PrecisionSection: React.FC = () => {
       aria-labelledby="learning-journey-title"
       className="relative isolate w-full overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50/30 px-6 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
     >
-      <img
+      <motion.img
         src={BACKGROUND}
         alt=""
         aria-hidden="true"
         loading="lazy"
         decoding="async"
+        initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: reducedMotion ? 0 : 1.1 }}
         className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-bottom mix-blend-multiply"
       />
-      <header className="mx-auto flex max-w-5xl flex-col items-center gap-7 text-center">
+      <HomeReveal><header className="mx-auto flex max-w-5xl flex-col items-center gap-7 text-center">
         <div className="inline-flex items-center gap-2 rounded-full bg-slate-50 px-4 py-2 text-sm font-medium text-slate-700">
           <img src={LOGO_ICON} alt="" width={20} height={20} className="h-5 w-5 shrink-0 object-contain" />
           {t('journey.badge')}
@@ -40,14 +47,18 @@ const PrecisionSection: React.FC = () => {
             {t('journey.description')}
           </p>
         </div>
-      </header>
+      </header></HomeReveal>
 
       <ol className="relative mx-auto mt-12 hidden h-[340px] w-full max-w-7xl sm:block lg:mt-14 lg:h-[400px]">
         {STAGE_IDS.map((id, index) => (
-          <li
+          <motion.li
             key={id}
             className="absolute w-[24%] text-slate-800"
             style={{ left: `${index * 25}%`, bottom: `${index * 28 + 20}px` }}
+            initial={reducedMotion ? false : { opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: reducedMotion ? 0 : 0.6, delay: reducedMotion ? 0 : index * 0.09 }}
           >
             <div className="inline-flex max-w-full items-center gap-2 rounded-full bg-white/90 px-3 py-3 text-base font-medium lg:px-5 lg:text-lg">
               <img src={LOGO_ICON} alt="" width={18} height={18} className="h-[18px] w-[18px] shrink-0 object-contain" />
@@ -61,7 +72,7 @@ const PrecisionSection: React.FC = () => {
                 ))}
               </ul>
             </div>
-          </li>
+          </motion.li>
         ))}
       </ol>
 
@@ -69,7 +80,12 @@ const PrecisionSection: React.FC = () => {
         {STAGE_IDS.map((id, index) => {
           const isRight = index % 2 !== 0;
           return (
-            <li key={id} className={`flex flex-col ${isRight ? 'items-end text-right' : 'items-start text-left'}`}>
+            <motion.li key={id}
+              initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: reducedMotion ? 0 : 0.5 }}
+              className={`flex flex-col ${isRight ? 'items-end text-right' : 'items-start text-left'}`}>
               <div className="inline-flex items-center gap-2 rounded-full bg-white/90 px-4 py-2.5 text-[15px] font-medium text-slate-800">
                 <img src={LOGO_ICON} alt="" width={18} height={18} className="h-[18px] w-[18px] shrink-0 object-contain" />
                 <h3>{t(`journey.stages.${id}.label`)}</h3>
@@ -82,7 +98,7 @@ const PrecisionSection: React.FC = () => {
                   ))}
                 </ul>
               </div>
-            </li>
+            </motion.li>
           );
         })}
       </ol>

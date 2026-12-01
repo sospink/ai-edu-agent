@@ -2,19 +2,6 @@ import { useMarketingText } from '@/i18n/marketingText';
 import React from 'react';
 import Section from '@/components/common/Section';
 import { Server, Users, TrendingDown, BookOpen, Cloud, UserCheck, Briefcase, GraduationCap } from 'lucide-react';
-import { motion, Variants } from 'framer-motion';
-const cardVariants: Variants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: (i: number) => ({
-        opacity: 1,
-        y: 0,
-        transition: {
-            delay: i * 0.1,
-            duration: 0.5,
-            ease: [0.215, 0.61, 0.355, 1],
-        },
-    }),
-};
 const BentoCard = ({ children, className = "" }: {
     children: React.ReactNode;
     className?: string;
@@ -31,7 +18,7 @@ export const PainPoints: React.FC = () => {
     ];
     return (<Section title={mt("Features.c21")} subtitle={mt("Features.c22")}>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {points.map((p, i) => (<motion.div key={i} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} variants={cardVariants}>
+        {points.map((p, i) => (<div key={i}>
             <BentoCard className="h-full flex flex-col items-center text-center hover:border-danger-200/50 group">
               <div className="p-4 bg-danger-50/50 text-danger-500 rounded-2xl mb-6 group-hover:bg-danger-500 group-hover:text-white transition-colors duration-300 shadow-sm">
                 <p.icon className="w-6 h-6"/>
@@ -44,7 +31,7 @@ export const PainPoints: React.FC = () => {
                 </div>
               </div>
             </BentoCard>
-          </motion.div>))}
+          </div>))}
       </div>
     </Section>);
 };
@@ -59,7 +46,7 @@ export const Solutions: React.FC = () => {
     ];
     return (<Section title={mt("Features.c33")} subtitle={mt("Features.c34")}>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[minmax(180px,auto)]">
-        {values.map((v, i) => (<motion.div key={i} custom={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={cardVariants} className={`${v.colSpan}`}>
+        {values.map((v, i) => (<div key={i} className={`${v.colSpan}`}>
             <BentoCard className="h-full relative overflow-hidden group border-white/60">
               <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity transform group-hover:scale-110 duration-500">
                 <v.icon className="w-32 h-32 text-primary-500"/>
@@ -70,7 +57,7 @@ export const Solutions: React.FC = () => {
               <h3 className="text-xl font-bold mb-3 text-slate-800">{v.title}</h3>
               <p className="text-default-500 leading-relaxed relative z-10">{v.desc}</p>
             </BentoCard>
-          </motion.div>))}
+          </div>))}
       </div>
     </Section>);
 };

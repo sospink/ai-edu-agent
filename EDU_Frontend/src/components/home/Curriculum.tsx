@@ -2,7 +2,6 @@ import { useMarketingText } from '@/i18n/marketingText';
 import React from 'react';
 import Section from '@/components/common/Section';
 import { Monitor, Presentation, Settings, CheckCircle2, Terminal, Code2, GitBranch, Layers } from 'lucide-react';
-import { motion } from 'framer-motion';
 export const Curriculum: React.FC = () => {
     const mt = useMarketingText();
     const stages = [
@@ -14,7 +13,7 @@ export const Curriculum: React.FC = () => {
       <div className="relative">
         <div className="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-gradient-to-r from-primary-100 via-secondary-100 to-primary-100 -translate-y-1/2 rounded-full"></div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
-          {stages.map((s, i) => (<motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.2 }} className="bg-white/80 backdrop-blur-md border border-white/50 rounded-2xl p-8 hover:shadow-xl hover:shadow-primary/5 transition-all group">
+          {stages.map((s, i) => (<div key={i} className="bg-white/80 backdrop-blur-md border border-white/50 rounded-2xl p-8 hover:shadow-xl hover:shadow-primary/5 transition-all group">
               <div className="mb-6 flex justify-between items-center">
                 <span className="text-xs font-bold tracking-widest text-primary-500 uppercase">{s.label}</span>
                 <span className="text-xs font-medium text-default-400 bg-default-100 px-2 py-1 rounded-full">{s.time}</span>
@@ -27,7 +26,7 @@ export const Curriculum: React.FC = () => {
                     {item}
                   </div>))}
               </div>
-            </motion.div>))}
+            </div>))}
         </div>
       </div>
     </Section>);

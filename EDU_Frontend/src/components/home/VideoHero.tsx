@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Pause, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import HomeReveal from './HomeReveal';
 
 const VIDEO_URL = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_215831_c6a8989c-d716-4d8d-8745-e972a2eec711.mp4';
 const POSTER_URL = '/home/agent-edu-hero.jpg';
@@ -66,7 +67,7 @@ const VideoHero: React.FC = () => {
       )}
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1600px] items-end px-6 pb-28 pt-28 sm:px-12 sm:pb-14 md:px-20 lg:px-28 lg:pb-16">
-        <div className="max-w-[310px] sm:max-w-[390px]">
+        <HomeReveal className="max-w-[310px] sm:max-w-[390px]" delay={0.12}>
           <Link
             to="/projects"
             className="group mb-4 inline-flex items-center gap-2 rounded-sm text-xs font-medium text-primary-600 transition-colors hover:text-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-4"
@@ -90,7 +91,7 @@ const VideoHero: React.FC = () => {
             {t('hero.video.cta')}
             <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none" />
           </Link>
-        </div>
+        </HomeReveal>
       </div>
 
       {!failed && (

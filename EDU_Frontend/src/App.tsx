@@ -12,6 +12,8 @@ import PrecisionSection from '@/components/home/PrecisionSection';
 import { Scenarios, MarketDemand, ServiceSupport, FinalCTA } from '@/components/home/InfoSections';
 import Footer from '@/components/layout/Footer';
 import HomeFooter from '@/components/home/HomeFooter';
+import HomeReveal from '@/components/home/HomeReveal';
+import '@/components/home/home-motion.css';
 import LoginPage from '@/components/auth/LoginPage';
 import AdminPanel from '@/components/admin/AdminPanel';
 import TeacherPanel from '@/components/teacher/TeacherPanel';
@@ -63,19 +65,19 @@ const isStudentRedirect = (redirect: string) => {
 
 // 首页组件
 const HomePage: React.FC = () => (
-  <>
+  <div className="home-motion">
     <Hero />
-    <PainPoints />
-    <Solutions />
-    <Ecosystem />
-    <Curriculum />
-    <Platform />
+    <HomeReveal><PainPoints /></HomeReveal>
+    <HomeReveal><Solutions /></HomeReveal>
+    <HomeReveal><Ecosystem /></HomeReveal>
+    <HomeReveal><Curriculum /></HomeReveal>
+    <HomeReveal><Platform /></HomeReveal>
     <PrecisionSection />
-    <Scenarios />
-    <MarketDemand />
-    <ServiceSupport />
-    <FinalCTA />
-  </>
+    <HomeReveal><Scenarios /></HomeReveal>
+    <HomeReveal><MarketDemand /></HomeReveal>
+    <HomeReveal><ServiceSupport /></HomeReveal>
+    <HomeReveal><FinalCTA /></HomeReveal>
+  </div>
 );
 
 // 学习页面组件

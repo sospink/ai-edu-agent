@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, BookOpen, Code2, GraduationCap, Pause, Play, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import HomeReveal from './HomeReveal';
 
 const VIDEO_URL = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260503_104800_bc43ae09-f494-43e3-97d7-2f8c1692cfd7.mp4';
 const POSTER_URL = '/home/footer-poster.jpg';
@@ -50,9 +51,9 @@ const HomeFooter: React.FC = () => {
   }, [playing, failed]);
 
   return (
-    <footer aria-label={t('homeFooter.label')} className="relative isolate z-10 overflow-hidden px-4 pb-6 pt-16 sm:px-6 lg:px-12">
+    <footer aria-label={t('homeFooter.label')} className="home-motion relative isolate z-10 overflow-hidden px-4 pb-6 pt-16 sm:px-6 lg:px-12">
       <div className="relative z-10 mx-auto grid max-w-[1150px] gap-4 min-[860px]:grid-cols-[350px_minmax(0,1fr)]">
-        <div className="relative flex min-h-[340px] min-w-0 flex-col justify-between overflow-hidden rounded-[28px] bg-[#1e4fc0] p-8 text-white shadow-[0_12px_40px_rgba(21,76,189,0.2)]">
+        <HomeReveal className="relative flex min-h-[340px] min-w-0 flex-col justify-between overflow-hidden rounded-[28px] bg-[#1e4fc0] p-8 text-white shadow-[0_12px_40px_rgba(21,76,189,0.2)]">
           <img src={POSTER_URL} alt="" aria-hidden="true" loading="lazy" className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
           {!failed && (
             <video
@@ -88,7 +89,7 @@ const HomeFooter: React.FC = () => {
                   to={to}
                   aria-label={t(`homeFooter.${label}`)}
                   title={t(`homeFooter.${label}`)}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-950/85 text-white shadow-lg transition-colors hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none"
+                  className="home-footer-link flex h-9 w-9 items-center justify-center rounded-lg bg-slate-950/85 text-white shadow-lg transition-colors hover:bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none"
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </Link>
@@ -107,9 +108,9 @@ const HomeFooter: React.FC = () => {
               {playing ? <Pause className="h-3 w-3" aria-hidden="true" /> : <Play className="h-3 w-3" aria-hidden="true" />}
             </button>
           )}
-        </div>
+        </HomeReveal>
 
-        <div className="relative mt-7 flex min-w-0 flex-col justify-between rounded-[28px] bg-white/60 p-6 shadow-sm backdrop-blur-md sm:p-10 min-[860px]:mt-0">
+        <HomeReveal delay={0.1} className="relative mt-7 flex min-w-0 flex-col justify-between rounded-[28px] bg-white/60 p-6 shadow-sm backdrop-blur-md sm:p-10 min-[860px]:mt-0">
           <div aria-hidden="true" className="pointer-events-none absolute -top-6 right-7 flex flex-col items-center gap-3 sm:-top-9">
             <div className="flex h-[72px] w-[72px] rotate-[-10deg] items-center justify-center rounded-[22px] bg-[#e7f0ff] shadow-[6px_12px_24px_rgba(30,79,192,0.22)] sm:h-24 sm:w-24">
               <img src={MARK_URL} alt="" width={64} height={64} className="h-12 w-12 rotate-[10deg] object-contain sm:h-16 sm:w-16" />
@@ -151,7 +152,7 @@ const HomeFooter: React.FC = () => {
               </Link>
             </div>
           </div>
-        </div>
+        </HomeReveal>
       </div>
 
       <div aria-hidden="true" className="pointer-events-none relative z-0 mx-auto -mt-3 max-w-[1150px] select-none sm:-mt-9">

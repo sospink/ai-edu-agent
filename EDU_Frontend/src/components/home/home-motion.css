@@ -1,0 +1,54 @@
+.home-motion #learning-journey {
+  scroll-margin-top: 88px;
+}
+
+.home-motion a,
+.home-motion button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.home-motion) {
+    scroll-behavior: smooth;
+  }
+
+  .home-motion a,
+  .home-motion button {
+    transition: color 180ms ease, background-color 180ms ease,
+      border-color 180ms ease, box-shadow 180ms ease, scale 180ms ease;
+  }
+
+  .home-motion a:active,
+  .home-motion button:active {
+    scale: 0.97;
+  }
+
+  .home-motion .home-footer-link svg {
+    transition: transform 200ms ease;
+  }
+
+  .home-motion .home-footer-link:hover svg {
+    transform: translateY(-2px);
+  }
+
+  .home-motion nav a {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 5px;
+    transition: color 180ms ease, text-decoration-color 180ms ease;
+  }
+
+  .home-motion nav a:hover,
+  .home-motion nav a:focus-visible {
+    text-decoration-color: currentColor;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-motion *,
+  .home-motion *::before,
+  .home-motion *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
