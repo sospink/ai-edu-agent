@@ -3,6 +3,7 @@ import { enStaffResources, zhStaffResources } from './staffResources';
 import { enMarketingResources, zhMarketingResources } from './marketingResources';
 import zhSquare from './square.zh-CN.json';
 import enSquare from './square.en-US.json';
+import { enHomeShowcase, zhHomeShowcase } from './homeShowcase';
 
 export const resources = {
   'zh-CN': {
@@ -164,6 +165,7 @@ export const resources = {
       },
     },
     home: {
+      showcase: zhHomeShowcase,
       homeFooter: {
         label: 'Agent EDU Lab 首页页脚',
         navigation: '页脚导航',
@@ -435,6 +437,7 @@ export const resources = {
       },
     },
     home: {
+      showcase: enHomeShowcase,
       homeFooter: {
         label: 'Agent EDU Lab home footer',
         navigation: 'Footer navigation',

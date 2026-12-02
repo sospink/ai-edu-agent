@@ -5,9 +5,9 @@ import { useTranslation } from 'react-i18next';
 import { Background } from '@/components/common/Background';
 import Navbar from '@/components/layout/Navbar';
 import Hero from '@/components/home/VideoHero';
-import { PainPoints, Solutions } from '@/components/home/Features';
 import Ecosystem from '@/components/home/Ecosystem';
-import { Curriculum, Platform } from '@/components/home/Curriculum';
+import { Curriculum } from '@/components/home/Curriculum';
+import { LabShowcase, PortalShowcase } from '@/components/home/ProductShowcase';
 import PrecisionSection from '@/components/home/PrecisionSection';
 import { Scenarios, MarketDemand, ServiceSupport, FinalCTA } from '@/components/home/InfoSections';
 import Footer from '@/components/layout/Footer';
@@ -67,11 +67,10 @@ const isStudentRedirect = (redirect: string) => {
 const HomePage: React.FC = () => (
   <div className="home-motion">
     <Hero />
-    <HomeReveal><PainPoints /></HomeReveal>
-    <HomeReveal><Solutions /></HomeReveal>
+    <LabShowcase />
+    <PortalShowcase />
     <HomeReveal><Ecosystem /></HomeReveal>
     <HomeReveal><Curriculum /></HomeReveal>
-    <HomeReveal><Platform /></HomeReveal>
     <PrecisionSection />
     <HomeReveal><Scenarios /></HomeReveal>
     <HomeReveal><MarketDemand /></HomeReveal>
@@ -475,7 +474,7 @@ const AppContent: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen font-sans text-foreground overflow-x-hidden bg-background">
+    <div className="min-h-screen font-sans text-foreground overflow-x-hidden [&:has(.home-motion)]:overflow-x-clip bg-background">
       <AnimatePresence mode="sync" initial={false}>
         <Routes location={location}>
           {/* 用户登录 */}

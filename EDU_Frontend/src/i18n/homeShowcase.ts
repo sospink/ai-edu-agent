@@ -1,0 +1,71 @@
+export const zhHomeShowcase = {
+  lab: {
+    eyebrow: '一个项目，完整实践',
+    title: '把想法写进代码，',
+    highlight: '把代码变成作品。',
+    description: '以提示词工作台为例，从编辑源码到运行应用，再到验证与交付，在同一个实训工作区完成。',
+    stepsLabel: '实训过程',
+    cta: '探索项目实战',
+    steps: [
+      { label: '构建', title: '在真实项目里，开始编码。', description: '在 WebIDE 中编辑源码，让终端和桌面访问同一份项目。CLI 与智能助教伴随整个开发过程。', tools: 'WebIDE · CLI · Agent', result: '一份持续迭代的项目源码' },
+      { label: '运行', title: '每次修改，都看得见。', description: '在 Terminal 中启动应用，在 Desktop 浏览器里验证页面和交互。从代码到运行效果，不必离开实训环境。', tools: 'Terminal · Desktop', result: '一个可以运行和验证的应用' },
+      { label: '交付', title: '让实践成果，有迹可循。', description: '提交源码和实验记录，保留步骤验证与实验会话证据。教师查看成果、评分并给出反馈。', tools: '验证 · 成果提交 · 教师反馈', result: '可复核的成果与学习记录' },
+    ],
+  },
+  portals: {
+    eyebrow: '三端协同',
+    title: '同一次实践，',
+    highlight: '每个角色都在场。',
+    description: '学习、教学与运行管理，各有专属工作区。',
+    tabsLabel: '选择产品角色',
+    roles: [
+      { label: '学生端', title: '在动手实践中，掌握技能。', description: '跟随实训任务编辑代码、运行项目、验证结果，获得智能助教支持。', points: ['课程与项目学习', '云端实训工作区', '步骤验证与成果提交'], cta: '进入学习中心' },
+      { label: '教师端', title: '把课程与实践，组织成教学。', description: '编排课程、阶段和学习单元，从教学任务到成果批改，连接学生的完整学习过程。', points: ['课程与项目编排', '班级与作业管理', '成果批改与反馈'], cta: '进入教务工作台' },
+      { label: '管理端', title: '每个角色，都有清晰边界。', description: '查看角色继承和访问策略，统一管理平台权限、实训会话与运行配置。', points: ['角色与权限观测', 'K8S 实训会话管理', '资源与集成配置'], cta: '进入管理端' },
+    ],
+  },
+  capture: '产品实录',
+  sourceLanguage: '原始界面为中文',
+  enlarge: '放大查看画面',
+  close: '关闭预览',
+  loading: '正在加载画面',
+  unavailable: '画面暂时无法加载',
+  retry: '重新加载',
+  keyboard: '产品预览',
+};
+
+export const enHomeShowcase = {
+  lab: {
+    eyebrow: 'One project. A complete learning experience.',
+    title: 'Turn ideas into code.',
+    highlight: 'Turn code into something real.',
+    description: 'Follow the Prompt Workbench project from source code to a running application, then through verification and delivery.',
+    stepsLabel: 'Lab workflow',
+    cta: 'Explore projects',
+    steps: [
+      { label: 'Build', title: 'Start with a real codebase.', description: 'Edit source files in WebIDE and access the same project from the terminal and desktop. The CLI and AI tutor support your development process.', tools: 'WebIDE · CLI · Agent', result: 'A codebase you can keep improving' },
+      { label: 'Run', title: 'See every change in action.', description: 'Start the application in Terminal and check the interface in the Desktop browser. Move from code to a running result within your lab.', tools: 'Terminal · Desktop', result: 'An application you can run and test' },
+      { label: 'Deliver', title: 'Make your work reviewable.', description: 'Submit code and experiment records, with step checks and lab session evidence. Teachers review your work, assess it, and provide feedback.', tools: 'Verification · Submission · Feedback', result: 'Reviewable artifacts and learning records' },
+    ],
+  },
+  portals: {
+    eyebrow: 'Connected teaching',
+    title: 'One learning experience.',
+    highlight: 'A workspace for every role.',
+    description: 'Dedicated spaces for learning, teaching, and platform operations.',
+    tabsLabel: 'Choose a product role',
+    roles: [
+      { label: 'Students', title: 'Build skills through practice.', description: 'Work through lab tasks, edit code, run projects, and verify results with support from an AI tutor.', points: ['Courses and projects', 'Cloud lab workspace', 'Step checks and submissions'], cta: 'Open Learning Center' },
+      { label: 'Teachers', title: 'Bring courses and practice together.', description: 'Organize courses, stages, and learning units. Connect teaching tasks with submission reviews across the learning process.', points: ['Course and project planning', 'Classes and assignments', 'Submission review and feedback'], cta: 'Open teacher workspace' },
+      { label: 'Administrators', title: 'Clear boundaries for every role.', description: 'Inspect role inheritance and access policies, and manage platform permissions, lab sessions, and runtime configuration.', points: ['Roles and access policies', 'Kubernetes lab sessions', 'Resources and integrations'], cta: 'Open admin workspace' },
+    ],
+  },
+  capture: 'Product capture',
+  sourceLanguage: 'Original interface in Chinese',
+  enlarge: 'Enlarge product capture',
+  close: 'Close preview',
+  loading: 'Loading product capture',
+  unavailable: 'This capture could not be loaded',
+  retry: 'Retry',
+  keyboard: 'Product preview',
+};
