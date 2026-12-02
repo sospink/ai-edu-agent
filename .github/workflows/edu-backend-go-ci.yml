@@ -2,11 +2,8 @@ name: Agent EDU CI and Deploy 42
 
 on:
   push:
-    paths:
-      - "EDU_Backend_Go/**"
-      - "EDU_Frontend/**"
-      - "scripts/ci/**"
-      - ".github/workflows/edu-backend-go-ci.yml"
+    branches:
+      - "**"
   pull_request:
     paths:
       - "EDU_Backend_Go/**"

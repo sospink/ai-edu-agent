@@ -4,13 +4,14 @@
 
 仓库 `sospink/ai-edu-agent`，工作流 `.github/workflows/edu-backend-go-ci.yml`。
 
-- 前端、Go 后端、发布脚本或工作流变更时，push/PR 执行测试与构建。
+- 任意分支 push 都执行测试与构建，不再按改动目录过滤；标签 push 不触发。
+- PR 涉及前端、Go 后端、发布脚本或工作流时执行测试与构建。
 - 仅 `main` 的非 PR 构建允许部署到 `production-42`。
 - GitHub 环境分支策略只允许 `main`；仓库变量 `DEPLOY_42_ENABLED=true` 才执行发布。
 - 支持 Actions 页面手动运行；手动选择其他分支只构建，不部署。
 - 35 不在自动部署范围。不会执行数据库迁移、内容入库、镜像构建或 K8S 资源操作。
 
-因此 Git 拉取只更新代码；课程、项目和手册数据并不会随 push 自动迁移。
+因此 Git 拉取只更新代码；课程、项目和手册数据并不会随 push 自动迁移。独立 Harness 服务和实训镜像也不在此发布包内；这些目录的 push 会触发平台构建，但不会自动部署对应独立服务。
 
 ## 流程
 
@@ -59,7 +60,7 @@ bash /home/ubuntu/edu-actions-setup/install42.sh /home/ubuntu/edu-actions-setup
 
 ## 日常操作
 
-正常开发提交 PR，合并 main 后自动更新 42。在 GitHub Actions 查看 `Agent EDU CI and Deploy 42`；build 成功但 deploy 跳过时，检查分支、变量和是否已有更新提交。
+正常开发提交 PR，合并 main 或直接 push main 后自动更新 42，无需再手动点击发布。推送其他分支只执行检查。在 GitHub Actions 查看 `Agent EDU CI and Deploy 42`；build 成功但 deploy 跳过时，检查分支、变量和是否已有更新提交。
 
 ```bash
 gh run list --workflow edu-backend-go-ci.yml
