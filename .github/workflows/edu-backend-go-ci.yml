@@ -51,7 +51,7 @@ jobs:
           REVISION: ${{ github.sha }}
         run: |
           mkdir -p release
-          (cd EDU_Backend_Go && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -mod=readonly -trimpath -o ../release/edu-backend-go ./cmd/server)
+          (cd EDU_Backend_Go && CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -mod=readonly -trimpath -ldflags="-s -w" -o ../release/edu-backend-go ./cmd/server)
           tar -czf release/frontend.tar.gz -C EDU_Frontend/dist .
           printf '%s\n' "$REVISION" > release/REVISION
           tar -czf release.tar.gz -C release edu-backend-go frontend.tar.gz REVISION
@@ -66,7 +66,7 @@ jobs:
     needs: build
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOY_42_ENABLED == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     environment: production-42
     concurrency:
       group: production-42
@@ -106,7 +106,7 @@ jobs:
           printf '%s\n' "$DEPLOY_KEY" > "$key"
           printf '%s\n' "$KNOWN_HOSTS" > "$hosts"
           unset DEPLOY_KEY KNOWN_HOSTS
-          args=(-i "$key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$hosts" -o ConnectTimeout=15)
+          args=(-i "$key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$hosts" -o ConnectTimeout=15 -o ServerAliveInterval=30 -o ServerAliveCountMax=6)
           ssh "${args[@]}" ubuntu@42.240.132.79 "upload $REVISION" < release.tar.gz
           ssh "${args[@]}" ubuntu@42.240.132.79 "deploy $REVISION"
           ssh "${args[@]}" ubuntu@42.240.132.79 "status $REVISION"

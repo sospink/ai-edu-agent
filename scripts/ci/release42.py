@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import select
 import shutil
 import subprocess
 import sys
@@ -19,6 +20,8 @@ BACKEND = Path("/var/www/edu-backend-go/current/edu-backend-go")
 FRONTEND = Path("/var/www/edu")
 BACKUPS = Path("/var/www/edu-backups")
 MAX_SIZE = 512 * 1024 * 1024
+UPLOAD_IDLE_SECONDS = 120
+UPLOAD_MAX_SECONDS = 30 * 60
 
 
 def run(*args):
@@ -92,8 +95,16 @@ def upload(sha):
         temporary = Path(stream.name)
         size = 0
         try:
+            deadline = time.monotonic() + UPLOAD_MAX_SECONDS
             while True:
-                chunk = sys.stdin.buffer.read(1024 * 1024)
+                # 执行器断开后及时释放发布锁，避免孤儿上传阻塞后续版本。
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise TimeoutError("发布包上传超过总时限")
+                ready, _, _ = select.select([sys.stdin.fileno()], [], [], min(UPLOAD_IDLE_SECONDS, remaining))
+                if not ready:
+                    raise TimeoutError("发布包上传长时间没有数据")
+                chunk = os.read(sys.stdin.fileno(), 1024 * 1024)
                 if not chunk:
                     break
                 size += len(chunk)

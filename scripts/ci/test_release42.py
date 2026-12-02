@@ -1,6 +1,7 @@
 """验证发布包路径边界，测试不连接服务器。"""
 import importlib.util
 import io
+import os
 from pathlib import Path
 import tarfile
 import tempfile
@@ -47,6 +48,53 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(self.unpack(["REVISION"], required={"REVISION"}), ["REVISION"])
         with self.assertRaises(ValueError):
             self.unpack(["unexpected"], required={"REVISION"})
+
+
+class UploadTests(unittest.TestCase):
+    def exercise(self, payload, idle=False, limit=1024, expired=False):
+        with tempfile.TemporaryDirectory() as folder:
+            state = Path(folder)
+            sha = "b" * 40
+            destination = state / (sha + ".tar.gz")
+            destination.write_bytes(b"previous")
+            read_fd, write_fd = os.pipe()
+            try:
+                if payload:
+                    os.write(write_fd, payload)
+                if not idle:
+                    os.close(write_fd)
+                    write_fd = None
+                with os.fdopen(read_fd, "rb") as source, \
+                        mock.patch.object(release.sys, "stdin", source), \
+                        mock.patch.multiple(release, STATE=state, MAX_SIZE=limit, UPLOAD_IDLE_SECONDS=0.01), \
+                        mock.patch.object(release.time, "monotonic", side_effect=[0, release.UPLOAD_MAX_SECONDS + 1] if expired else None, return_value=0):
+                    if idle or expired:
+                        with self.assertRaises(TimeoutError):
+                            release.upload(sha)
+                    elif not payload or len(payload) > limit:
+                        with self.assertRaises(ValueError):
+                            release.upload(sha)
+                    else:
+                        release.upload(sha)
+                success = bool(payload) and len(payload) <= limit and not idle and not expired
+                self.assertEqual(destination.read_bytes(), payload if success else b"previous")
+                self.assertEqual(list(state.iterdir()), [destination])
+            finally:
+                if write_fd is not None:
+                    os.close(write_fd)
+
+    def test_upload(self):
+        self.exercise(b"new archive")
+
+    def test_empty_and_oversize_preserve_previous(self):
+        self.exercise(b"")
+        self.exercise(b"oversize", limit=4)
+
+    def test_disconnected_upload_times_out_and_cleans_partial(self):
+        self.exercise(b"partial", idle=True)
+
+    def test_total_deadline(self):
+        self.exercise(b"partial", expired=True)
 
 
 class DeployTests(unittest.TestCase):
