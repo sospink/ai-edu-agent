@@ -67,7 +67,7 @@ GitHub Actions 在分支推送时执行检查。启用部署后，`main` 通过�
 
 | 任务 | 文档 |
 | --- | --- |
-| 首次参与项目 | [项目导览](docs/START-HERE.md) · [仓库目录](docs/REPO-MAP.md) |
+| 首次参与项目 | [文档索引](docs/README.md) · [工程约定](AGENTS.md) |
 | 本地运行与联调 | [本地开发指南](docs/LOCAL-DEVELOPMENT.md) · [Go 后端配置](EDU_Backend_Go/README.md) |
 | 理解架构与运行时 | [架构总览](docs/ARCHITECTURE.md) · [项目状态与已知边界](docs/PROJECT-STATUS.md) |
 | 开发与验收 | [前端设计规范](EDU_Frontend/DESIGN.md) · [工程约定](AGENTS.md) · [功能验收清单](docs/feature-delivery-checklist.md) |

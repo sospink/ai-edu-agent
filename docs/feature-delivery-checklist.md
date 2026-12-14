@@ -6,7 +6,7 @@
 - 先列闭环，再实现
 - 先判断层级，再拆 TODO
 - 若未覆盖该层级最小闭环项，最终汇报不得使用“已完成”表述
-- 二阶段教学平台升级默认按 `L3 业务子系统` 处理，必须参考 [PHASE-2-TEACHING-PLATFORM-UPGRADE.md](archive/milestones/PHASE-2-TEACHING-PLATFORM-UPGRADE.md) 拆成教师端 / 学生端 / 管理端 / 后端 / 权限 / 状态 / 验收闭环
+- 二阶段教学平台升级默认按 `L3 业务子系统` 处理，按实际任务拆成教师端 / 学生端 / 管理端 / 后端 / 权限 / 状态 / 验收闭环
 - 涉及前端页面 / 组件时必须参考 [EDU_Frontend/DESIGN.md](../EDU_Frontend/DESIGN.md)，保持项目 UI 规范与三端视觉边界
 
 ---

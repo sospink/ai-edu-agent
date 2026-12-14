@@ -14,15 +14,6 @@
 - 前端主链路已基本切到 `EDU_Backend_Go`
 - TS 后端主要保留为历史参考与配置迁移来源，当前分支不再注册 OpenClaw / Feishu 路由或项目运行时分流
 - 三端入口已切到 `student / teacher / admin` 分层，管理员保留进入教务端能力
-- 二阶段升级规划已固化为“按业务模块闭环交付”，主文档见 [PHASE-2-TEACHING-PLATFORM-UPGRADE.md](archive/milestones/PHASE-2-TEACHING-PLATFORM-UPGRADE.md)
-- M0 一阶段收口基线已完成本轮验收范围，详见 [M0-BASELINE-ACCEPTANCE.md](archive/milestones/M0-BASELINE-ACCEPTANCE.md)
-- M1 班级与教学组织闭环已完成“单主教师版”首版主链路，详见 [M1-CLASS-ORGANIZATION-DELIVERY.md](archive/milestones/M1-CLASS-ORGANIZATION-DELIVERY.md)
-- M2 内容生产与发布闭环已完成首版主链路，详见 [M2-CONTENT-PUBLISHING-DELIVERY.md](archive/milestones/M2-CONTENT-PUBLISHING-DELIVERY.md)
-- M3 作业发布与实训任务闭环已完成首版主链路，详见 [M3-ASSIGNMENT-DELIVERY.md](archive/milestones/M3-ASSIGNMENT-DELIVERY.md)
-- M4 提交评分与反馈发布闭环已完成首版主链路，详见 [M4-SUBMISSION-GRADING-DELIVERY.md](archive/milestones/M4-SUBMISSION-GRADING-DELIVERY.md)
-- M5 教学过程工作台闭环已完成首版主链路，详见 [M5-TEACHING-WORKBENCH-DELIVERY.md](archive/milestones/M5-TEACHING-WORKBENCH-DELIVERY.md)
-- M6 管理与运维闭环已完成首版主链路，详见 [M6-OPERATIONS-GOVERNANCE-DELIVERY.md](archive/milestones/M6-OPERATIONS-GOVERNANCE-DELIVERY.md)
-- M7 AI 助教辅助闭环已完成首版主链路，详见 [M7-AI-TEACHING-ASSISTANT-DELIVERY.md](archive/milestones/M7-AI-TEACHING-ASSISTANT-DELIVERY.md)
 - 2026-04-25 已在 M7 之后继续补强 Agent 教学观察台：服务端聊天记录、验证尝试、复盘卡、技能标签、班级 FAQ、教师干预与终端事件已形成首版读写链路
 - 学生端学习中心顶部与个人中心等级已接入真实学习成果概览：`/api/learning/overview`
 
@@ -152,15 +143,6 @@
 
 ## 推荐作为事实来源的文档
 - [ARCHITECTURE.md](ARCHITECTURE.md)
-- [PHASE-2-TEACHING-PLATFORM-UPGRADE.md](archive/milestones/PHASE-2-TEACHING-PLATFORM-UPGRADE.md)
-- [M0-BASELINE-ACCEPTANCE.md](archive/milestones/M0-BASELINE-ACCEPTANCE.md)
-- [M1-CLASS-ORGANIZATION-DELIVERY.md](archive/milestones/M1-CLASS-ORGANIZATION-DELIVERY.md)
-- [M2-CONTENT-PUBLISHING-DELIVERY.md](archive/milestones/M2-CONTENT-PUBLISHING-DELIVERY.md)
-- [M3-ASSIGNMENT-DELIVERY.md](archive/milestones/M3-ASSIGNMENT-DELIVERY.md)
-- [M4-SUBMISSION-GRADING-DELIVERY.md](archive/milestones/M4-SUBMISSION-GRADING-DELIVERY.md)
-- [M5-TEACHING-WORKBENCH-DELIVERY.md](archive/milestones/M5-TEACHING-WORKBENCH-DELIVERY.md)
-- [M6-OPERATIONS-GOVERNANCE-DELIVERY.md](archive/milestones/M6-OPERATIONS-GOVERNANCE-DELIVERY.md)
-- [M7-AI-TEACHING-ASSISTANT-DELIVERY.md](archive/milestones/M7-AI-TEACHING-ASSISTANT-DELIVERY.md)
 - [../EDU_Backend_Go/docs/development-progress.md](../EDU_Backend_Go/docs/development-progress.md)
 - [../EDU_Backend_Go/docs/ts-go-parity-matrix.md](../EDU_Backend_Go/docs/ts-go-parity-matrix.md)
 - [../EDU_Backend_Go/docs/teacher-admin-portal-rbac.md](../EDU_Backend_Go/docs/teacher-admin-portal-rbac.md)
