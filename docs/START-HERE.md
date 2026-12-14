@@ -16,7 +16,7 @@
 3. [PROJECT-STATUS.md](PROJECT-STATUS.md)
 4. [REPO-MAP.md](REPO-MAP.md)
 5. 视需求补读：
-   - [PHASE-2-TEACHING-PLATFORM-UPGRADE.md](PHASE-2-TEACHING-PLATFORM-UPGRADE.md)
+   - [PHASE-2-TEACHING-PLATFORM-UPGRADE.md](archive/milestones/PHASE-2-TEACHING-PLATFORM-UPGRADE.md)
    - [../EDU_Frontend/DESIGN.md](../EDU_Frontend/DESIGN.md)
    - [../EDU_Backend_Go/docs/development-progress.md](../EDU_Backend_Go/docs/development-progress.md)
    - [../EDU_Backend_Go/docs/ts-go-parity-matrix.md](../EDU_Backend_Go/docs/ts-go-parity-matrix.md)
@@ -70,7 +70,7 @@ curl -s http://localhost:4000/api/health
 - 先列最小闭环，再开始改代码
 - 未覆盖最小闭环时，不能在最终回复里说“已完成”
 - 默认参考 [feature-delivery-checklist.md](feature-delivery-checklist.md)
-- 二阶段业务模块默认参考 [PHASE-2-TEACHING-PLATFORM-UPGRADE.md](PHASE-2-TEACHING-PLATFORM-UPGRADE.md)，按教师端 / 学生端 / 管理端 / 后端 / 权限 / 状态 / 验收闭环交付
+- 二阶段业务模块默认参考 [PHASE-2-TEACHING-PLATFORM-UPGRADE.md](archive/milestones/PHASE-2-TEACHING-PLATFORM-UPGRADE.md)，按教师端 / 学生端 / 管理端 / 后端 / 权限 / 状态 / 验收闭环交付
 - 涉及前端页面 / 组件时必须参考 [../EDU_Frontend/DESIGN.md](../EDU_Frontend/DESIGN.md)，保持 HeroUI / Tailwind / Framer Motion / Lucide 与三端视觉边界
 
 ## 常见误区

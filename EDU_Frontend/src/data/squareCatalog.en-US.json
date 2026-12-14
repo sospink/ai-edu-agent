@@ -1094,7 +1094,7 @@
             "budgetRange": "中小规模（2-4 周 MVP 验证）",
             "requirements": "Want to build an AI Q&A assistant that can answer course-selection rules and lab-environment errors, and also help teachers compile statistics on what everyone has been asking recently."
           },
-          "sampleReasoning": "1. Break down the three core demands: academic-rules Q&A (suited to a RAG knowledge base), lab-error troubleshooting (needs to incorporate specific course context), and teacher-facing statistics on high-frequency questions (requires Q&A logs to be stored and a clustering dashboard).\n2. With only a 2-4 week timeline: must avoid training a model from scratch; use the DeepSeek API + mature RAG orchestration (such as Dify or a lightweight Go/Python retrieval service) for rapid validation.\n3. Hidden assumptions need to be clarified in advance: whether the academic-rules documents are in a unified format, and whether integration with the campus unified identity authentication is needed.",
+          "sampleReasoning": "1. Break down the three core demands: academic-rules Q&A (suited to a RAG knowledge base), lab-error troubleshooting (needs to incorporate specific course context), and teacher-facing statistics on high-frequency questions (requires Q&A logs to be stored and a clustering dashboard).\n2. With only a 2-4 week timeline: must avoid training a model from scratch; use the DeepSeek API + mature RAG orchestration (such as a lightweight Go/Python retrieval service) for rapid validation.\n3. Hidden assumptions need to be clarified in advance: whether the academic-rules documents are in a unified format, and whether integration with the campus unified identity authentication is needed.",
           "sampleOutput": "### 1. Business Pain Points and Capability Mapping\n| Original Demand | Corresponding Technical Capability | Assumptions to Clarify in Advance |\n|---|---|---|\n| Answering course-selection and rules questions | RAG knowledge-base retrieval + citation tracing | Whether the rules and regulations have up-to-date PDF/Word electronic versions |\n| Lab-environment error troubleshooting | Course-context injection + diagnostic Skill | Whether automatic capture of lab container logs needs to be integrated |\n| Compiling statistics on students' high-frequency questions | Conversation tracking to database + weekly keyword clustering | Whether the statistics dashboard is for the teaching-research office or individual course instructors |\n\n### 2. Layered Technical Architecture (2-4 Week MVP Version)\n- **Model layer**: DeepSeek-V3 (quick answers to everyday rules) + DeepSeek-R1 (complex error reasoning)\n- **Knowledge layer**: chunk documents by \"academic rules / course manuals / common FAQs,\" and require answers to cite the source document name\n- **Application layer**: reuse the existing web login state + a lightweight Q&A statistics panel (recording question categories and miss rates)\n\n### 3. Delivery Milestones\n- **Week 1**: organize the first batch of 20 high-frequency documents, and validate RAG retrieval and citation accuracy\n- **Week 2**: integrate the practical-training error-diagnosis Skill, and launch a gray-scale trial on the student side\n- **Weeks 3-4**: complete the teacher-side TOP10 high-frequency questions dashboard and the one-click FAQ ingestion loop\n\n### 4. Top 3 Risks and Contingency Plans\n1. **Risk of wrong policy answers**: set a similarity threshold; when confidence is low, forcibly guide users to contact the academic affairs office for manual confirmation;\n2. **Peak-hour concurrency throttling**: add a Redis semantic cache for common high-frequency questions to reduce repeated API calls;\n3. **Outdated documents**: tag each knowledge document with its effective academic year, and send maintenance reminders at the start of each semester."
         }
       ]
@@ -2521,31 +2521,6 @@
       }
     },
     {
-      "id": "dify",
-      "name": "Dify",
-      "vendor": "Open-Source LLM Application Orchestration",
-      "category": "agent-orchestration",
-      "tagline": "Visual workflows, RAG knowledge bases, and model management in one—the most commonly used orchestration foundation for courses and enterprise deployment.",
-      "accessBadge": "Core platform ecosystem",
-      "courseLinkLabel": "Theory course TA · Orchestration practicum",
-      "url": "https://dify.ai/",
-      "logoText": "DF",
-      "accentClass": "bg-indigo-100 text-indigo-700",
-      "teachingUsage": {
-        "summary": "The Agent EDU Lab theory-course AI TA uses the Dify architecture, supporting drag-and-drop orchestration of complex conditional branches and knowledge retrieval.",
-        "whenToUse": "When you need to quickly upgrade a Prompt Skill into a complete AI application with a knowledge base, variable flow, and web embedding.",
-        "quickSteps": [
-          "Configure the DeepSeek or Tongyi Qianwen API in \"Model Providers\"",
-          "Create a Chatflow / Workflow and paste the System Prompt from Agent Hub into the LLM node",
-          "Mount a knowledge base or HTTP tool node and enable conversation logs for effectiveness evaluation"
-        ],
-        "relatedSkillSlugs": [
-          "prompt-five-principles",
-          "agent-redteam-guard"
-        ]
-      }
-    },
-    {
       "id": "langgraph",
       "name": "LangGraph",
       "vendor": "LangChain State Graph Framework",
@@ -2815,7 +2790,7 @@
     {
       "id": "orchestration",
       "label": "Application orchestration direction",
-      "desc": "Focus on ReAct loops, memory/RAG, Dify/LangGraph multi-Agent orchestration"
+      "desc": "Focus on ReAct loops, memory/RAG, LangGraph multi-Agent orchestration"
     },
     {
       "id": "engineering",
@@ -2873,8 +2848,7 @@
             "Able to use {{variable}} to abstract business variables, completing polymorphic tasks like \"universal cross-platform copy generator\""
           ],
           "recommendedToolIds": [
-            "coze",
-            "dify"
+            "coze"
           ],
           "relatedSkillSlugs": [
             "prompt-five-principles",
@@ -2898,7 +2872,6 @@
             "Able to make models stably output valid JSON or Mermaid syntax with parsing pass rate ≥ 95%"
           ],
           "recommendedToolIds": [
-            "dify",
             "siliconflow"
           ],
           "relatedSkillSlugs": [
@@ -3021,8 +2994,7 @@
             "Understand loop termination conditions and tool exception retry/degradation strategies"
           ],
           "recommendedToolIds": [
-            "langgraph",
-            "dify"
+            "langgraph"
           ],
           "relatedSkillSlugs": [
             "paper-xray-reader",
@@ -3044,10 +3016,9 @@
           "summary": "Address the two core limitations of LLMs—\"stateless forgetfulness\" and \"lack of private domain knowledge\"—while making engineering trade-offs among context length, recall precision, and latency.",
           "masteryCriteria": [
             "Able to distinguish the storage media and lifecycles of the four memory types, and properly control the context budget",
-            "Able to build a RAG Q&A pipeline with document source citations in Dify or code"
+            "Able to build a RAG Q&A pipeline with document source citations in code"
           ],
           "recommendedToolIds": [
-            "dify",
             "langgraph"
           ],
           "relatedSkillSlugs": [
@@ -3066,7 +3037,7 @@
           "code": "L3.3",
           "title": "Workflows and Multi-Agent Collaboration Systems",
           "subtitle": "Role division, conditional routing, debate convergence, and human-in-the-loop approval",
-          "summary": "Use LangGraph / Dify / n8n to orchestrate multiple specialized Agents to collaboratively deliver complex tasks (e.g., brainstorming, pre-sales proposal generation, and code review closed loops).",
+          "summary": "Use LangGraph / n8n to orchestrate multiple specialized Agents to collaboratively deliver complex tasks (e.g., brainstorming, pre-sales proposal generation, and code review closed loops).",
           "masteryCriteria": [
             "Able to design clear multi-Agent State transition diagrams and a converging moderator role",
             "Able to judge when to use a single-Agent workflow and when a multi-Agent architecture is worth introducing"
@@ -3198,7 +3169,6 @@
             "Able to write highest-priority safety declarations to resist role-switching and prompt leakage attacks"
           ],
           "recommendedToolIds": [
-            "dify",
             "ollama"
           ],
           "relatedSkillSlugs": [
@@ -3223,7 +3193,6 @@
             "When interception is triggered, provide gentle alternatives instead of blunt errors or leaking internal rules"
           ],
           "recommendedToolIds": [
-            "dify",
             "coze"
           ],
           "relatedSkillSlugs": [

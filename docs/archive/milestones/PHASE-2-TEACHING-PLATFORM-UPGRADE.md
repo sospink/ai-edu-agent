@@ -601,8 +601,8 @@ audit_logs
 
 主参考文档：
 
-- [EDU_Frontend/DESIGN.md](../EDU_Frontend/DESIGN.md)
-- [feature-delivery-checklist.md](feature-delivery-checklist.md)
+- [EDU_Frontend/DESIGN.md](../../../EDU_Frontend/DESIGN.md)
+- [feature-delivery-checklist.md](../../feature-delivery-checklist.md)
 
 ### 9.1 技术与组件边界
 

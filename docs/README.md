@@ -1,6 +1,15 @@
-# Docs Index
+# Agent EDU Lab 文档中心
 
-本目录是当前项目的事实入口。旧产品说明、旧 TS 后端计划、旧 Docker 环境说明仅作为历史材料，不再作为当前主链路判断依据。
+首次运行请从[本地开发指南](LOCAL-DEVELOPMENT.md)开始，了解平台能力可阅读[项目首页](../README.md)。
+
+## 开发与运维
+
+| 工作 | 指南 |
+| --- | --- |
+| 构建、自动发布与回滚 | [GitHub Actions](GITHUB-CICD.md) · [生产部署](PRODUCTION-DEPLOYMENT.md) |
+| 课程助教与模型配置 | [Course Harness 部署](COURSE-HARNESS-DEPLOYMENT.md) · [模型服务设置](MODEL-SERVICE-CONFIGURATION.md) |
+| AI 广场与项目展示 | [国际化](AI-SQUARE-I18N.md) · [项目封面](PROJECT-COVER-ASSETS.md) |
+| 提示词工作台课程 | [课程设计](PROMPT-WORKBENCH-COURSE-DESIGN.md) · [实现](PROMPT-WORKBENCH-IMPLEMENTATION.md) · [验收记录](PROMPT-WORKBENCH-ACCEPTANCE-20261127.md) |
 
 ## 快速入口
 
@@ -11,17 +20,17 @@
 - [feature-delivery-checklist.md](feature-delivery-checklist.md)：L1 / L2 / L3 分层闭环交付标准。
 - [OPENCLAW-RETIREMENT.md](OPENCLAW-RETIREMENT.md)：历史 OpenClaw 模块下架、迁移与专项验收记录。
 
-## 二阶段闭环文档
+## 历史里程碑
 
-- [PHASE-2-TEACHING-PLATFORM-UPGRADE.md](PHASE-2-TEACHING-PLATFORM-UPGRADE.md)：二阶段总方案，定义 M0-M7 的业务闭环。
-- [M0-BASELINE-ACCEPTANCE.md](M0-BASELINE-ACCEPTANCE.md)：一阶段 Go 主链路收口验收。
-- [M1-CLASS-ORGANIZATION-DELIVERY.md](M1-CLASS-ORGANIZATION-DELIVERY.md)：班级与教学组织首版主链路。
-- [M2-CONTENT-PUBLISHING-DELIVERY.md](M2-CONTENT-PUBLISHING-DELIVERY.md)：内容生产与发布门禁首版主链路。
-- [M3-ASSIGNMENT-DELIVERY.md](M3-ASSIGNMENT-DELIVERY.md)：作业发布与实训任务首版主链路。
-- [M4-SUBMISSION-GRADING-DELIVERY.md](M4-SUBMISSION-GRADING-DELIVERY.md)：提交评分与反馈发布首版主链路。
-- [M5-TEACHING-WORKBENCH-DELIVERY.md](M5-TEACHING-WORKBENCH-DELIVERY.md)：教学过程工作台首版主链路。
-- [M6-OPERATIONS-GOVERNANCE-DELIVERY.md](M6-OPERATIONS-GOVERNANCE-DELIVERY.md)：管理与运维首版主链路。
-- [M7-AI-TEACHING-ASSISTANT-DELIVERY.md](M7-AI-TEACHING-ASSISTANT-DELIVERY.md)：AI 助教辅助首版主链路。
+- [PHASE-2-TEACHING-PLATFORM-UPGRADE.md](archive/milestones/PHASE-2-TEACHING-PLATFORM-UPGRADE.md)：二阶段总方案，定义 M0-M7 的业务闭环。
+- [M0-BASELINE-ACCEPTANCE.md](archive/milestones/M0-BASELINE-ACCEPTANCE.md)：一阶段 Go 主链路收口验收。
+- [M1-CLASS-ORGANIZATION-DELIVERY.md](archive/milestones/M1-CLASS-ORGANIZATION-DELIVERY.md)：班级与教学组织首版主链路。
+- [M2-CONTENT-PUBLISHING-DELIVERY.md](archive/milestones/M2-CONTENT-PUBLISHING-DELIVERY.md)：内容生产与发布门禁首版主链路。
+- [M3-ASSIGNMENT-DELIVERY.md](archive/milestones/M3-ASSIGNMENT-DELIVERY.md)：作业发布与实训任务首版主链路。
+- [M4-SUBMISSION-GRADING-DELIVERY.md](archive/milestones/M4-SUBMISSION-GRADING-DELIVERY.md)：提交评分与反馈发布首版主链路。
+- [M5-TEACHING-WORKBENCH-DELIVERY.md](archive/milestones/M5-TEACHING-WORKBENCH-DELIVERY.md)：教学过程工作台首版主链路。
+- [M6-OPERATIONS-GOVERNANCE-DELIVERY.md](archive/milestones/M6-OPERATIONS-GOVERNANCE-DELIVERY.md)：管理与运维首版主链路。
+- [M7-AI-TEACHING-ASSISTANT-DELIVERY.md](archive/milestones/M7-AI-TEACHING-ASSISTANT-DELIVERY.md)：AI 助教辅助首版主链路。
 
 ## Go 后端深水区
 

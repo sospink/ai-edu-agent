@@ -87,28 +87,6 @@ export const ECOSYSTEM_TOOLS: EcosystemTool[] = [
 
   // ---------- Agent 编排 ----------
   {
-    id: 'dify',
-    name: 'Dify',
-    vendor: '开源 LLM 应用编排',
-    category: 'agent-orchestration',
-    tagline: '可视化工作流、RAG 知识库与模型管理一体化，课程与企业落地最常用的编排底座。',
-    accessBadge: '平台核心生态',
-    courseLinkLabel: '理论课助教 · 编排实训',
-    url: 'https://dify.ai/',
-    logoText: 'DF',
-    accentClass: 'bg-indigo-100 text-indigo-700',
-    teachingUsage: {
-      summary: 'Agent EDU Lab 理论课 AI 助教即采用 Dify 架构，支持拖拽式编排复杂条件分支与知识检索。',
-      whenToUse: '需要快速把 Prompt Skill 升级为带知识库、变量流转和 Web 嵌入的完整 AI 应用时。',
-      quickSteps: [
-        '在「模型供应商」中配置 DeepSeek 或通义千问 API',
-        '创建 Chatflow / Workflow，把 Agent Hub 中的 System Prompt 粘贴进 LLM 节点',
-        '挂载知识库或 HTTP 工具节点，开启对话日志进行效果评测',
-      ],
-      relatedSkillSlugs: ['prompt-five-principles', 'agent-redteam-guard'],
-    },
-  },
-  {
     id: 'langgraph',
     name: 'LangGraph',
     vendor: 'LangChain 状态图框架',
@@ -348,7 +326,7 @@ export const CAPABILITY_TRACKS: Array<{
 }> = [
   { id: 'all', label: '全景图谱（L1-L5）', desc: '完整展示 AI Agent 工程师 5 大核心能力层' },
   { id: 'beginner', label: '零基础入门路线', desc: '先掌握模型选型、工程化 Prompt 与基础应用搭建' },
-  { id: 'orchestration', label: '应用编排方向', desc: '聚焦 ReAct 循环、记忆/RAG、Dify/LangGraph 多 Agent 编排' },
+  { id: 'orchestration', label: '应用编排方向', desc: '聚焦 ReAct 循环、记忆/RAG、LangGraph 多 Agent 编排' },
   { id: 'engineering', label: 'MCP 与工程开发方向', desc: '深耕协议开发、容器实训排错与企业级安全护栏' },
 ];
 
@@ -391,7 +369,7 @@ export const CAPABILITY_LAYERS: CapabilityLayer[] = [
           '能独立拆解一个生产级 System Prompt 的防错约束与输出契约',
           '能用 {{variable}} 抽象业务变量，完成“万能跨平台文案生成器”类多态任务',
         ],
-        recommendedToolIds: ['coze', 'dify'],
+        recommendedToolIds: ['coze'],
         relatedSkillSlugs: ['prompt-five-principles', 'multi-platform-copywriter'],
         relatedCourseTitle: '提示词工程',
         tracks: ['beginner', 'orchestration'],
@@ -407,7 +385,7 @@ export const CAPABILITY_LAYERS: CapabilityLayer[] = [
           '能设计覆盖空输入、离题输入和注入输入的最小验收测试集',
           '能让模型稳定输出合法 JSON 或 Mermaid 语法且解析通过率 ≥ 95%',
         ],
-        recommendedToolIds: ['dify', 'siliconflow'],
+        recommendedToolIds: ['siliconflow'],
         relatedSkillSlugs: ['prompt-five-principles', 'socratic-algo-coach'],
         relatedCourseTitle: '提示词工程',
         tracks: ['beginner', 'engineering'],
@@ -497,7 +475,7 @@ export const CAPABILITY_LAYERS: CapabilityLayer[] = [
           '能独立实现单 Agent ReAct 工具调用项目（如课程“毒舌 Gordon”）',
           '理解循环终止条件与工具异常重试降级策略',
         ],
-        recommendedToolIds: ['langgraph', 'dify'],
+        recommendedToolIds: ['langgraph'],
         relatedSkillSlugs: ['paper-xray-reader', 'tech-mock-interviewer'],
         relatedCourseTitle: '智能体框架与开发',
         tracks: ['beginner', 'orchestration', 'engineering'],
@@ -511,9 +489,9 @@ export const CAPABILITY_LAYERS: CapabilityLayer[] = [
         summary: '解决大模型“无状态健忘”与“缺乏私有领域知识”两大核心局限，在上下文长度、召回精度和延迟之间做出工程权衡。',
         masteryCriteria: [
           '能区分四类记忆的存储介质与生命周期，合理控制上下文预算',
-          '能在 Dify 或代码中构建带文档溯源引用的 RAG 问答流程',
+          '能用代码构建带文档溯源引用的 RAG 问答流程',
         ],
-        recommendedToolIds: ['dify', 'langgraph'],
+        recommendedToolIds: ['langgraph'],
         relatedSkillSlugs: ['concept-card-maker', 'presales-solution-outline'],
         relatedCourseTitle: '智能体框架与开发',
         tracks: ['orchestration', 'engineering'],
@@ -524,7 +502,7 @@ export const CAPABILITY_LAYERS: CapabilityLayer[] = [
         code: 'L3.3',
         title: '工作流与多 Agent 协作系统',
         subtitle: '角色分工、条件路由、辩论收敛与人机协同审批（Human-in-the-Loop）',
-        summary: '基于 LangGraph / Dify / n8n 编排多个专职 Agent 协同交付复杂任务（如创意风暴、售前方案生成与代码评审闭环）。',
+        summary: '基于 LangGraph / n8n 编排多个专职 Agent 协同交付复杂任务（如创意风暴、售前方案生成与代码评审闭环）。',
         masteryCriteria: [
           '能设计清晰的多 Agent State 流转图与收敛主持人角色',
           '能判断何时该用单 Agent 工作流、何时值得引入多 Agent 架构',
@@ -619,7 +597,7 @@ export const CAPABILITY_LAYERS: CapabilityLayer[] = [
           '能构造至少 3 类红队用例压测自有 Agent 设定',
           '会编写最高优先级安全声明，抵御角色切换和提示词泄露攻击',
         ],
-        recommendedToolIds: ['dify', 'ollama'],
+        recommendedToolIds: ['ollama'],
         relatedSkillSlugs: ['agent-redteam-guard', 'prompt-five-principles'],
         relatedCourseTitle: '安全与合规',
         tracks: ['orchestration', 'engineering'],
@@ -635,7 +613,7 @@ export const CAPABILITY_LAYERS: CapabilityLayer[] = [
           '能针对特定行业规则（如未成年人保护、学术诚信）设计显式护栏',
           '触发拦截时能给出温和替代方案，避免生硬报错或泄露内部规则',
         ],
-        recommendedToolIds: ['dify', 'coze'],
+        recommendedToolIds: ['coze'],
         relatedSkillSlugs: ['agent-redteam-guard', 'socratic-algo-coach'],
         relatedCourseTitle: '安全与合规',
         tracks: ['beginner', 'orchestration'],

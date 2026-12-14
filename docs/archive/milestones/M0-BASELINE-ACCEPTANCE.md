@@ -15,7 +15,7 @@
 - Classic Lab 真实运行时闭环
 - 文档与状态同步
 
-说明：本文是 2026-04-22 的历史基线验收记录；当时存在、后来于 2026-07-14 下架的 OpenClaw 检查不再属于当前验收范围，当前事实以 [OPENCLAW-RETIREMENT.md](OPENCLAW-RETIREMENT.md) 为准。
+说明：本文是 2026-04-22 的历史基线验收记录；当时存在、后来于 2026-07-14 下架的 OpenClaw 检查不再属于当前验收范围，当前事实以 [OPENCLAW-RETIREMENT.md](../../OPENCLAW-RETIREMENT.md) 为准。
 
 ## 2. 基线环境
 
@@ -159,6 +159,6 @@
 
 建议开工前引用以下文档作为基线：
 
-- [PROJECT-STATUS.md](PROJECT-STATUS.md)
-- [development-progress.md](../EDU_Backend_Go/docs/development-progress.md)
+- [PROJECT-STATUS.md](../../PROJECT-STATUS.md)
+- [development-progress.md](../../../EDU_Backend_Go/docs/development-progress.md)
 - [PHASE-2-TEACHING-PLATFORM-UPGRADE.md](PHASE-2-TEACHING-PLATFORM-UPGRADE.md)

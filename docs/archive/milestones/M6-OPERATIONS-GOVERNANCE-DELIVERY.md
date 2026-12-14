@@ -20,7 +20,7 @@
 ### 数据模型
 
 - 已新增生产 SQL 迁移：
-  - [20260424_m6_operations.sql](../EDU_Backend_Go/deployments/sql/20260424_m6_operations.sql)
+  - [20260424_m6_operations.sql](../../../EDU_Backend_Go/deployments/sql/20260424_m6_operations.sql)
   - 生产 `auto_migrate=false` 时必须先执行该迁移，再启用 M6 管理与运维接口
 - 新增 `resource_quotas`
   - 支持 `scope_type / scope_id / name / max_concurrent_sessions / max_session_minutes / enabled`

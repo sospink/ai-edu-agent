@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 仅发布42的EDU应用，保留Dify、K8S、上传文件及模型配置。
+# 仅发布42的EDU应用，保留K8S、上传文件及模型配置。
 set -euo pipefail
 phase=${1:?backend 或 frontend}
 bundle=${2:?本地构建目录}

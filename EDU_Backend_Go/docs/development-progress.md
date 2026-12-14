@@ -7,7 +7,7 @@
 - 当前主线阶段：`Phase 5：Lab K8S 化运行时`
 - 当前状态：`课程和项目统一使用 K8S Classic Lab；Agent 自动验证与 Lab janitor 已接入；历史 OpenClaw 模块已下架；M0-M7 均已完成首版主链路；学习成果概览与 Agent 教学观察台增强已完成首版读写链路`
 - 当前架构总览：[ARCHITECTURE.md](../../docs/ARCHITECTURE.md)
-- 二阶段主规划：[PHASE-2-TEACHING-PLATFORM-UPGRADE.md](../../docs/PHASE-2-TEACHING-PLATFORM-UPGRADE.md)
+- 二阶段主规划：[PHASE-2-TEACHING-PLATFORM-UPGRADE.md](../../docs/archive/milestones/PHASE-2-TEACHING-PLATFORM-UPGRADE.md)
 - 当前前端对接结论：
   - 管理后台用户管理所需接口已具备
   - 普通用户个人中心资料更新与密码修改已具备
@@ -321,9 +321,9 @@
 ### 相关文档
 
 - [teacher-admin-portal-rbac.md](teacher-admin-portal-rbac.md)
-- [M0-BASELINE-ACCEPTANCE.md](../../docs/M0-BASELINE-ACCEPTANCE.md)
-- [M1-CLASS-ORGANIZATION-DELIVERY.md](../../docs/M1-CLASS-ORGANIZATION-DELIVERY.md)
-- [M2-CONTENT-PUBLISHING-DELIVERY.md](../../docs/M2-CONTENT-PUBLISHING-DELIVERY.md)
+- [M0-BASELINE-ACCEPTANCE.md](../../docs/archive/milestones/M0-BASELINE-ACCEPTANCE.md)
+- [M1-CLASS-ORGANIZATION-DELIVERY.md](../../docs/archive/milestones/M1-CLASS-ORGANIZATION-DELIVERY.md)
+- [M2-CONTENT-PUBLISHING-DELIVERY.md](../../docs/archive/milestones/M2-CONTENT-PUBLISHING-DELIVERY.md)
 
 ## 2026-04-23 M2 内容生产与发布首版主链路
 
@@ -878,7 +878,7 @@
 ### 默认下一步
 
 - 进入二阶段 `M1 班级与教学组织闭环`
-- 开工前以 [M0-BASELINE-ACCEPTANCE.md](../../docs/M0-BASELINE-ACCEPTANCE.md) 作为一阶段收口事实基线
+- 开工前以 [M0-BASELINE-ACCEPTANCE.md](../../docs/archive/milestones/M0-BASELINE-ACCEPTANCE.md) 作为一阶段收口事实基线
 
 ### 建议开工顺序
 
@@ -886,7 +886,7 @@
 2. 执行 `npm exec tsc --noEmit`，确认前端类型检查通过
 3. 开始 `M1 班级与教学组织闭环` 的数据模型与接口设计
 4. 把云库现有课程镜像回收到稳定可启动镜像，避免后续 smoke 继续依赖临时课程
-5. 按 [PHASE-2-TEACHING-PLATFORM-UPGRADE.md](../../docs/PHASE-2-TEACHING-PLATFORM-UPGRADE.md) 推进 M1
+5. 按 [PHASE-2-TEACHING-PLATFORM-UPGRADE.md](../../docs/archive/milestones/PHASE-2-TEACHING-PLATFORM-UPGRADE.md) 推进 M1
 
 ## 运行说明
 

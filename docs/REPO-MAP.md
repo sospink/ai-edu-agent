@@ -15,12 +15,12 @@
 - `scripts/`
   - 当前部署构建脚本，Go 后端主线后优先看 `build-deploy-go.sh` 与 `deploy-go-prod.sh`
 
-### 参考 / 历史
-- TS 旧后端已移除，通过 Git 历史查询，不再保留运行目录
+### 运行与发布
+- `services/course-harness/` 存放课程助教的部署封装和插件。
+- `third_party/deepseek-harness/` 存放随项目维护的 Harness 源码。
 - `deploy/`
   - 部署相关配置
-- `dist-deploy/`
-  - 部署产物目录
+- `compose.local.yaml` 定义本地开发环境。
 
 ### 课程 / 环境资产
 - `Agent/`
@@ -29,8 +29,8 @@
   - 课程模板与课程设计规范
 - `环境开发/`
   - 历史环境镜像、Docker 构建相关资料
-- `项目课程的环境开发/`
-  - 项目场景环境开发资产
+- `courses/` 存放实训案例工程。
+- `knowledge-base-docs/` 存放教学知识资料。
 
 ## 常见开发入口
 ### 前端
@@ -96,5 +96,5 @@
 - 新会话上手：先看 [START-HERE.md](START-HERE.md)
 - 判断架构事实：看 [ARCHITECTURE.md](ARCHITECTURE.md)
 - 判断完成度：看 [PROJECT-STATUS.md](PROJECT-STATUS.md)
-- 规划大模块：看 [PHASE-2-TEACHING-PLATFORM-UPGRADE.md](PHASE-2-TEACHING-PLATFORM-UPGRADE.md)
+- 规划大模块：看 [PHASE-2-TEACHING-PLATFORM-UPGRADE.md](archive/milestones/PHASE-2-TEACHING-PLATFORM-UPGRADE.md)
 - 判断能否说“完成”：看 [feature-delivery-checklist.md](feature-delivery-checklist.md)

@@ -10,7 +10,6 @@
 - 禁止在仓库、命令历史和本文记录 SSH 密码、数据库密码、JWT Secret、API Token、私钥正文。
 - 两台服务器优先使用 SSH 公钥登录，不要把密码写进脚本或环境变量命令。
 - 生产密钥只保存在服务器 `.env` 和 kubeconfig 中，权限应为 `600`。
-- Dify Chatbot ID 放在本地被 Git 忽略的 `EDU_Frontend/.env.production.local`，不要提交真实值。
 - 数据库迁移必须先备份，保持 `DATABASE_AUTO_MIGRATE=false`。
 - 35、42 的入口端口和 K8S runtime namespace 不同，禁止互相覆盖 Nginx 或 `.env`。
 - 42 同机运行其他系统，部署只操作本文列出的 Agent EDU 目录、站点和服务。
@@ -31,8 +30,6 @@ flowchart LR
     G42 --> K
     G35 --> A["Qwen / DashScope"]
     G42 --> A
-    F35 --> D["Dify WebApp on 42"]
-    F42 --> D
 ```
 
 ## 3. 服务器清单
@@ -55,7 +52,7 @@ flowchart LR
 | 前端备份 | `/var/www/edu-backups` | 同左 |
 | 后端/DB 备份 | `/var/www/edu-backend-go/backups`、`db-backups` | 同左 |
 
-42 的 `80` 端口还承载 Dify/其他站点，Agent EDU 必须使用 `8080`。35 的 Agent EDU Nginx 同时监听 `80`、`8080`，主入口使用 `80`。
+42 的 `80` 端口还承载 其他站点，Agent EDU 必须使用 `8080`。35 的 Agent EDU Nginx 同时监听 `80`、`8080`，主入口使用 `80`。
 
 两台服务器使用不同的 runtime namespace，但集群容量上限是共享的，因此 `K8S_NAMESPACE=edu-backend-go-prod` 必须在集群中真实存在，用于保存跨实例容量锁。后端会在有权限时幂等创建该 namespace；部署验收仍需显式检查，避免权限收紧后直到学生创建环境才暴露问题。
 
@@ -161,22 +158,13 @@ sudo sed -n 's/^\([A-Za-z_][A-Za-z0-9_]*\)=.*/\1/p' \
 
 重点变量类别：数据库 `DATABASE_*`/`MYSQL_*`、JWT、K8S、Qwen/DashScope、`SECURITY_ALLOWED_ORIGINS`。
 
-### 5.4 Dify 构建配置
+### 5.4 课程智能助教
 
-知识型课时右侧 Dify 按 locale 选择 Chatbot。本地配置文件被 Git 忽略：
-
-```dotenv
-# EDU_Frontend/.env.production.local
-VITE_DIFY_BASE_URL=http://42.240.132.79
-VITE_DIFY_CHATBOT_TOKEN_ZH=<中文公开 Chatbot ID>
-VITE_DIFY_CHATBOT_TOKEN_EN=<英文公开 Chatbot ID>
-```
-
-这些变量在 `npm run build` 时写入静态 JS。只修改服务器 Go `.env` 不会改变 iframe，必须重新构建前端。
+知识型课时通过 Course Harness 提供助教。部署与验证见 [课程助教部署指南](COURSE-HARNESS-DEPLOYMENT.md)。
 
 ### 5.5 管理端大模型配置
 
-新增 `/admin/settings` 大模型服务配置，支持 OpenAI 兼容的供应商、模型、密钥与连接测试。保存后新请求立即生效，不需要重启或继续配置模型环境变量；Dify 模型仍在 Dify 平台管理。
+新增 `/admin/settings` 大模型服务配置，支持 OpenAI 兼容的供应商、模型、密钥与连接测试。保存后新请求立即生效，不需要重启或继续配置模型环境变量。
 
 默认配置和加密主密钥位于 `/var/www/edu-backend-go/current/public/.settings/`，必须成对备份 `llm.json` 与 `llm.key`。目录不可公开映射；构建脚本排除该目录，部署脚本保留它。35、42 的配置独立，不随数据库同步。尚未保存时兼容原有 Qwen 环境变量，主动清除密钥后不会回退旧变量。
 
@@ -205,7 +193,7 @@ git worktree remove --force "$BUILD_ROOT"
 
 ## 7. 前端增量更新
 
-适用于 React、CSS、i18n、Dify 配置等变更，无需重启 Go 或重载 Nginx。
+适用于 React、CSS、i18n等变更，无需重启 Go 或重载 Nginx。
 
 ### 7.1 构建
 
@@ -531,7 +519,7 @@ sudo nginx -t
 - `/lab` 的 Desktop、Terminal、WebIDE
 - `/teacher/dashboard`、`/teacher/courses`
 - `/admin/dashboard`
-- 中英文切换及 Dify iframe
+- 中英文切换及 课程助教嵌入页面
 - 登录、上传、保存、完成实验、停止 Lab
 
 ## 14. 常见故障与运维提醒

@@ -396,7 +396,6 @@ export const zhUserResources = {
     materialProgress: '资料 {{current}} / {{total}}',
     noMaterialShort: '暂无资料',
     next: '下一个',
-    difyMissing: 'Dify 地址未配置，请联系管理员。',
     aiTeacher: 'AI 智能体教师',
     backLearning: '返回学习中心',
     durationSeconds: '{{seconds}}秒',
@@ -415,7 +414,6 @@ export const zhUserResources = {
     tools: {
       bananaVendor: 'AI 视频生成', bananaDesc: '热门视频生成工具，适合用于课程项目中的短片创作与内容展示。',
       seedanceVendor: '多模态创作', seedanceDesc: '支持图文到视频的快速生成，适合课堂演示、脚本可视化和创意实践。',
-      difyVendor: 'LLM 应用平台', difyDesc: '工作流与应用编排能力成熟，适合课程中的智能体应用搭建与演示。',
       cozeVendor: '智能体平台', cozeDesc: '快速构建与发布 Bot/Agent，适合教学场景中的低门槛智能体开发。',
     },
     models: {
@@ -831,7 +829,6 @@ export const enUserResources = {
     materialProgress: 'Material {{current}} / {{total}}',
     noMaterialShort: 'No materials',
     next: 'Next',
-    difyMissing: 'Dify is not configured. Contact an administrator.',
     aiTeacher: 'AI Tutor',
     backLearning: 'Back to Learning Center',
     durationSeconds: '{{seconds}}s',
@@ -850,7 +847,6 @@ export const enUserResources = {
     tools: {
       bananaVendor: 'AI Video Generation', bananaDesc: 'A popular video generator for short films and visual deliverables in course projects.',
       seedanceVendor: 'Multimodal Creation', seedanceDesc: 'Rapid text-and-image-to-video generation for demonstrations, script visualization, and creative practice.',
-      difyVendor: 'LLM Application Platform', difyDesc: 'Mature workflow and application orchestration for building and demonstrating agent applications.',
       cozeVendor: 'Agent Platform', cozeDesc: 'Build and publish bots and agents quickly with a low barrier for teaching scenarios.',
     },
     models: {
