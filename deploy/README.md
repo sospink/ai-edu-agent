@@ -1,5 +1,7 @@
 # Agent EDU 部署指南
 
+> 以下是已退役 TS 后端的历史部署说明，不再执行。当前 Go + K8S 部署请使用 [GitHub 自动发布指南](../docs/GITHUB-CICD.md) 或 `scripts/build-deploy-go.sh`、`scripts/deploy-go-prod.sh`。当前构建输出为 `.runtime/deploy-go-dist/`，服务名为 `edu-backend-go`；不再使用 PM2 或旧 `scripts/build-deploy.js`。
+
 ## 构建部署包
 
 在本地开发机器上运行：

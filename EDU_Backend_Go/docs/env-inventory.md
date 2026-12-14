@@ -10,9 +10,9 @@
 - 当两者同时存在时，以显式传入的环境变量覆盖配置文件值。
 - 为了减轻迁移成本，当前优先保证 TS 兼容命名可直接工作。
 - 默认会自动加载 dotenv 文件，优先级如下：
-  - `EDU_Backend/.env` 作为迁移兜底配置
-  - `EDU_Backend_Go/.env` 作为 Go 侧覆盖配置
+  - `EDU_Backend_Go/.env` 作为后端配置文件
   - 进程环境变量优先级最高
+- 旧 TS 后端已退役，不再读取 `EDU_Backend/.env`。未配置的字段使用 `configs/app.yaml` 默认值。
 
 ## App
 

@@ -32,7 +32,7 @@ flowchart LR
 | 后端 | Go + Gin + GORM + Casbin + Redis token blacklist + MySQL |
 | 实训运行时 | K8S client-go、Pod / Service、noVNC 代理、K8S exec terminal bridge |
 | AI / 集成 | Qwen / DashScope |
-| 旧实现 | `EDU_Backend/` TS 后端仅作历史契约与配置迁移参考 |
+| 历史实现 | TS 后端已从主分支移除，可通过 Git 历史查询 |
 
 ## 目录入口
 

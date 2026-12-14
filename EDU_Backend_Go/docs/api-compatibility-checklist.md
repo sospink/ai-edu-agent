@@ -1,6 +1,6 @@
 # API 兼容基线清单
 
-基于当前 `EDU_Backend/` 与 `EDU_Frontend/` 的真实实现整理。该清单是 `EDU_Backend_Go` 的外部兼容目标，不是理想化接口设计。
+基于迁移时的 TS 后端与 `EDU_Frontend/` 实现整理。旧 TS 后端已移除，可从 Git 历史查询；当前接口以 Go 路由和 handler 为准。
 
 ## 基线规模
 
@@ -118,6 +118,6 @@ data: [DONE]
 ## 明确不纳入本轮切换阻塞项
 
 - `/api/docker/*`
-  - TS 旧容器管理接口仍存在于 `EDU_Backend/`
+  - TS 旧容器管理接口仅保存在 Git 历史中
   - Go 不再按 Docker 管理面做 1:1 复刻
   - 若未来仍有后台运维依赖，单独立项补兼容，不与主链路切换耦合

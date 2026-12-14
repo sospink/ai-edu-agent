@@ -1,5 +1,12 @@
 # PROJECT STATUS
 
+## 2026-12-08 旧后端退役
+
+- 移除 `EDU_Backend/` TS 后端和旧 `scripts/build-deploy.js`，Go 为当前唯一平台后端。
+- Go 配置不再读取旧目录 `.env`，进程环境变量仍优先于 Go `.env`。
+- 原 TS 目录中的上传资源迁入 `EDU_Backend_Go/public/uploads/`，保留文件名与 `/uploads/*` URL。
+- 历史契约和旧实现通过 Git 历史查询；生产数据库、上传目录及 K8S 资源不随此次删除清空。
+
 最后更新：2026-07-14
 
 ## 当前结论

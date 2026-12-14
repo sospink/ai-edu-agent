@@ -40,16 +40,14 @@ description: 验证 Agent EDU Lab 实训步骤的完成情况，生成步骤验�
 
 ### Step 3：集成到后端 API
 
-验证结果通过 EDU_Backend 的步骤验证接口返回：
+验证结果通过 Go 后端的步骤验证接口返回，用户身份来自认证信息：
 
-```typescript
-// 验证步骤的 API 端点（EDU_Backend/src/routes/）
-POST /api/lab/steps/:stepId/validate
-Body: { containerId: string, userId: string }
-Response: { success: boolean, message: string, nextStep?: number }
+```text
+POST /api/agent/verify
+Body: { manualId: number, stepOrder: number, containerId: string }
 ```
 
-执行脚本的后端逻辑位于：`EDU_Backend/src/services/`
+验证与执行逻辑位于 `EDU_Backend_Go/internal/domain/agent/` 和 `EDU_Backend_Go/internal/domain/lab/`，路由统一注册在 `internal/router/router.go`。实训命令执行走 `/api/lab/execute`，不再使用旧 Docker 容器管理接口。请求及响应字段以当前 handler 为准。
 
 ## 脚本生成规则
 

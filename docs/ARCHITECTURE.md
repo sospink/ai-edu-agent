@@ -11,7 +11,7 @@
 - Classic Lab 已切换为 K8S 运行时：Pod / Service / noVNC proxy / WebSocket terminal / K8S exec / stop / janitor。
 - 课程与项目实训统一使用 K8S Classic Lab，不再存在第二种项目运行时、标签分流或独立场景路由。
 - 二阶段教学平台已按 M0-M7 形成首版主链路，覆盖班级、内容发布、作业、提交评分、教学工作台、运维治理、AI 助教。
-- TS 后端 `EDU_Backend/` 只作为历史实现、配置迁移和契约对照来源。
+- TS 后端 `EDU_Backend/` 已从主分支移除；历史实现可通过 Git 查询，不参与配置加载与运行。
 
 ## 2. 分层视图
 

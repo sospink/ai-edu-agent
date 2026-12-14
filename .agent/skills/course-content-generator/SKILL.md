@@ -127,4 +127,4 @@ description: 为 Agent EDU Lab 生成标准格式的课程内容，包括理论�
 | 理论课文档 | `/knowledge-base-docs/[方向]/[文件名].md` |
 | 实训步骤配置 | `/知识库/lab-configs/[lesson-id].json` |
 | 课程手册 | `/课程手册/[方向]/[文件名].md` |
-| 课程种子数据 | `/EDU_Backend/src/scripts/` |
+| 课程种子数据 | `/EDU_Backend_Go/cmd/` 下的课程种子命令 |

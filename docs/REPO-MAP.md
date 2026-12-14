@@ -16,8 +16,7 @@
   - 当前部署构建脚本，Go 后端主线后优先看 `build-deploy-go.sh` 与 `deploy-go-prod.sh`
 
 ### 参考 / 历史
-- `EDU_Backend/`
-  - TS 旧后端，作为参考实现
+- TS 旧后端已移除，通过 Git 历史查询，不再保留运行目录
 - `deploy/`
   - 部署相关配置
 - `dist-deploy/`
@@ -78,7 +77,7 @@
 | `services` | 前端 API 封装，按领域拆分 |
 
 ## 什么时候看 TS 后端
-只有以下情况默认才去看 `EDU_Backend/`：
+旧 `EDU_Backend/` 已移除；以下情况可从 Git 历史查看：
 - 需要对比历史 API 契约
 - 需要迁移旧配置
 - 需要查已经下架模块的历史实现细节；优先使用归档分支，不把旧实现恢复到 `main`

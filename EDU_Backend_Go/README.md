@@ -1,6 +1,6 @@
 # EDU_Backend_Go
 
-`EDU_Backend_Go` 是 Agent EDU 当前主后端。旧 `EDU_Backend/` TS 后端只作为历史契约和配置迁移参考，不再承接新主链路。
+`EDU_Backend_Go` 是 Agent EDU 当前主后端。旧 `EDU_Backend/` TS 后端已移除，历史契约通过 Git 历史查询。
 
 ## 当前定位
 
@@ -103,8 +103,7 @@ curl -s http://localhost:4000/api/version
 
 1. 进程环境变量
 2. `EDU_Backend_Go/.env`
-3. `EDU_Backend/.env` 兼容兜底
-4. `configs/app.yaml`
+3. `configs/app.yaml`
 
 主要配置类别：
 

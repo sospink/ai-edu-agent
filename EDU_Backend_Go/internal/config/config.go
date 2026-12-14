@@ -238,13 +238,11 @@ func dotenvCandidates(wd string) []string {
 	base := filepath.Base(wd)
 	if base == "EDU_Backend_Go" {
 		return []string{
-			filepath.Join(wd, "..", "EDU_Backend", ".env"),
 			filepath.Join(wd, ".env"),
 		}
 	}
 
 	return []string{
-		filepath.Join(wd, "EDU_Backend", ".env"),
 		filepath.Join(wd, "EDU_Backend_Go", ".env"),
 	}
 }

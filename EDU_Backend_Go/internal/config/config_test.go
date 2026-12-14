@@ -12,21 +12,19 @@ func TestDotenvCandidates(t *testing.T) {
 	goRoot := filepath.Join(repoRoot, "EDU_Backend_Go")
 
 	if got, want := dotenvCandidates(repoRoot), []string{
-		filepath.Join(repoRoot, "EDU_Backend", ".env"),
 		filepath.Join(repoRoot, "EDU_Backend_Go", ".env"),
 	}; !reflect.DeepEqual(got, want) {
 		t.Fatalf("unexpected repo root candidates: got %v want %v", got, want)
 	}
 
 	if got, want := dotenvCandidates(goRoot), []string{
-		filepath.Join(goRoot, "..", "EDU_Backend", ".env"),
 		filepath.Join(goRoot, ".env"),
 	}; !reflect.DeepEqual(got, want) {
 		t.Fatalf("unexpected go root candidates: got %v want %v", got, want)
 	}
 }
 
-func TestLoadDotEnvFilesUsesTSAsFallbackAndGoAsOverride(t *testing.T) {
+func TestLoadDotEnvFilesIgnoresRetiredTSBackend(t *testing.T) {
 	repoRoot := t.TempDir()
 	tsDir := filepath.Join(repoRoot, "EDU_Backend")
 	goDir := filepath.Join(repoRoot, "EDU_Backend_Go")
@@ -66,17 +64,16 @@ func TestLoadDotEnvFilesUsesTSAsFallbackAndGoAsOverride(t *testing.T) {
 	}
 
 	if got, want := loaded, []string{
-		filepath.Join(repoRoot, "EDU_Backend", ".env"),
 		filepath.Join(repoRoot, "EDU_Backend_Go", ".env"),
 	}; !reflect.DeepEqual(normalizePaths(got), normalizePaths(want)) {
 		t.Fatalf("unexpected loaded files: got %v want %v", got, want)
 	}
 
 	if got := os.Getenv("PORT"); got != "4002" {
-		t.Fatalf("expected go env to override ts env, got PORT=%s", got)
+		t.Fatalf("expected go env value, got PORT=%s", got)
 	}
-	if got := os.Getenv("JWT_SECRET"); got != "ts-secret" {
-		t.Fatalf("expected ts fallback for JWT_SECRET, got %s", got)
+	if got := os.Getenv("JWT_SECRET"); got != "" {
+		t.Fatal("已退役 TS 后端的环境变量不应进入进程")
 	}
 	if got := os.Getenv("LOG_LEVEL"); got != "debug" {
 		t.Fatalf("expected go-specific value for LOG_LEVEL, got %s", got)
@@ -85,13 +82,13 @@ func TestLoadDotEnvFilesUsesTSAsFallbackAndGoAsOverride(t *testing.T) {
 
 func TestLoadDotEnvFilesDoesNotOverrideProcessEnv(t *testing.T) {
 	repoRoot := t.TempDir()
-	tsDir := filepath.Join(repoRoot, "EDU_Backend")
+	goDir := filepath.Join(repoRoot, "EDU_Backend_Go")
 
-	if err := os.MkdirAll(tsDir, 0o755); err != nil {
-		t.Fatalf("mkdir ts dir failed: %v", err)
+	if err := os.MkdirAll(goDir, 0o755); err != nil {
+		t.Fatalf("mkdir go dir failed: %v", err)
 	}
-	if err := os.WriteFile(filepath.Join(tsDir, ".env"), []byte("PORT=4000\n"), 0o644); err != nil {
-		t.Fatalf("write ts env failed: %v", err)
+	if err := os.WriteFile(filepath.Join(goDir, ".env"), []byte("PORT=4000\n"), 0o644); err != nil {
+		t.Fatalf("write go env failed: %v", err)
 	}
 
 	t.Setenv("PORT", "4999")

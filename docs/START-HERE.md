@@ -5,7 +5,7 @@
 ## 30 秒结论
 - 当前主后端：`EDU_Backend_Go/`
 - 当前主前端：`EDU_Frontend/`
-- TS 后端 `EDU_Backend/` 是历史参考，不是当前默认开发主线
+- TS 后端 `EDU_Backend/` 已移除，历史实现通过 Git 历史查询
 - Classic Lab 当前运行时是 **K8S**
 - 课程和项目实训统一进入 `/lab`，不存在第二种项目运行时
 - 项目已从 Demo 过渡为三端实训教学平台，二阶段 M0-M7 均已有首版主链路
