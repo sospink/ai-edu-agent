@@ -119,7 +119,7 @@ curl -s http://localhost:4000/api/version
 
 - Classic Lab 当前以 K8S 为准，不回退到 Docker 旧管理面。
 - 课程与项目实训统一创建 K8S Classic Lab session，不按项目标签或类型分流。
-- OpenClaw 产品模块已于 2026-07-14 下架；回滚源、迁移与审计边界见 [../docs/OPENCLAW-RETIREMENT.md](../docs/OPENCLAW-RETIREMENT.md)。
+- OpenClaw 产品模块已于 2026-07-14 下架；回滚源、迁移与审计边界见 [下架迁移](deployments/sql/20260714_retire_openclaw.sql)。
 - `/api/docker/*` 不属于 Go 主链路替代目标。
 - 删除、停止、清理类接口应保持幂等，`NotFound` 类资源缺失通常应视为可接受清理状态。
 
@@ -128,5 +128,5 @@ curl -s http://localhost:4000/api/version
 - [docs/development-progress.md](docs/development-progress.md)
 - [docs/ts-go-parity-matrix.md](docs/ts-go-parity-matrix.md)
 - [docs/teacher-admin-portal-rbac.md](docs/teacher-admin-portal-rbac.md)
-- [../docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md)
-- [../docs/PROJECT-STATUS.md](../docs/PROJECT-STATUS.md)
+- [平台架构](../README.md#architecture)
+- [文档入口](../docs/README.md)

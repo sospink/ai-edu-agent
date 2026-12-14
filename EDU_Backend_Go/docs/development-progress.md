@@ -6,7 +6,7 @@
 
 - 当前主线阶段：`Phase 5：Lab K8S 化运行时`
 - 当前状态：`课程和项目统一使用 K8S Classic Lab；Agent 自动验证与 Lab janitor 已接入；历史 OpenClaw 模块已下架；M0-M7 均已完成首版主链路；学习成果概览与 Agent 教学观察台增强已完成首版读写链路`
-- 当前架构总览：[ARCHITECTURE.md](../../docs/ARCHITECTURE.md)
+- 当前架构总览：[平台架构](../../README.md#architecture)
 - 二阶段主规划：[PHASE-2-TEACHING-PLATFORM-UPGRADE.md](https://github.com/sospink/ai-edu-agent/blob/be15e74c5a9dd1f583292d39e10f52681621a48c/docs/archive/milestones/PHASE-2-TEACHING-PLATFORM-UPGRADE.md)
 - 当前前端对接结论：
   - 管理后台用户管理所需接口已具备

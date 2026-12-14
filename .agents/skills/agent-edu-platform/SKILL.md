@@ -29,7 +29,7 @@ description: 在 Agent EDU Lab 仓库开发、排查或验证课程与项目、�
 
 ## 开发与验收
 
-- 初次本地运行先按 `docs/LOCAL-DEVELOPMENT.md` 执行 `bash scripts/local-dev.sh init`、`up` 和 `check`。`check` 检查首页、API 健康与课程列表。单独验收 Lab、模型或 Harness 时，继续验证对应集成。
+- 初次本地运行先按 `docs/DEVELOPMENT.md` 执行 `bash scripts/local-dev.sh init`、`up` 和 `check`。`check` 检查首页、API 健康与课程列表。单独验收 Lab、模型或 Harness 时，继续验证对应集成。
 - 页面弹窗复用 `PageDialog`，详情抽屉复用 `PageDrawer`。新增文案写入 `EDU_Frontend/src/i18n/` 的双语资源，验证切换后表单、路由和会话仍对应同一记录。
 - Go 修改后格式化改动文件，在 `EDU_Backend_Go/` 运行 `go test ./...`。前端修改后在 `EDU_Frontend/` 运行 `npm exec -- tsc --noEmit` 与 `npm run build`，并实测受影响页面。AI 广场修改另跑 `npm run i18n:check:square`。
-- 处理发布任务时先读 `docs/GITHUB-CICD.md`。推送分支会触发检查，推送 `main` 会按工作流配置部署到 42。发布完成后比对提交 SHA 与 `/release.json`，检查 `/api/health`。SQL、镜像和独立 Harness 各自有发布流程。
+- 处理发布任务时先读 `docs/OPERATIONS.md`。推送分支会触发检查，推送 `main` 会按工作流配置部署到 42。发布完成后比对提交 SHA 与 `/release.json`，检查 `/api/health`。SQL、镜像和独立 Harness 各自有发布流程。

@@ -65,7 +65,7 @@ python3 services/course-harness/smoke.py --image agent-edu-harness:local --name 
 
 此检查使用独立容器、卷和只读示例工作区，报告保存在 `services/course-harness/.artifacts/`；它验证 Web 启动与登录交换，不代表真实模型推理或平台完整接入。不要直接分享包含启动令牌的 Docker 日志。
 
-嵌入平台的助教还需要 Go 管理 Docker 实例、私网可达、持久化工作区、模型网关和公共访问 origin。当前生产方式依赖 Linux 宿主直接访问 Docker 私网；macOS Docker Desktop 上不能假设宿主能访问相同容器 IP。基础 Compose 因此不挂 Docker socket，也不自动启用助教。完整集成建议使用隔离 Linux 开发机，参照 `docs/COURSE-HARNESS-DEPLOYMENT.md` 配置，不能直接把生产部署脚本指向本地执行。
+嵌入平台的助教还需要 Go 管理 Docker 实例、私网可达、持久化工作区、模型网关和公共访问 origin。当前生产方式依赖 Linux 宿主直接访问 Docker 私网；macOS Docker Desktop 上不能假设宿主能访问相同容器 IP。基础 Compose 因此不挂 Docker socket，也不自动启用助教。完整集成建议使用隔离 Linux 开发机，参照 `services/course-harness/README.md` 配置，不能直接把生产部署脚本指向本地执行。
 
 上游快照为 0.2.3 参考源码，当前已验收运行时为 `deepseek-harness-runtime-bin==0.2.2rc2`。源码自行构建属于升级验证，不应默认与线上二进制等价。
 

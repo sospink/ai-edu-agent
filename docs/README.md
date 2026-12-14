@@ -1,15 +1,10 @@
-# Agent EDU Lab 文档中心
+# 开发与运维
 
-首次运行请从[本地开发指南](LOCAL-DEVELOPMENT.md)开始，了解平台能力可阅读[项目首页](../README.md)。
-
-## 开发与运维
-
-| 工作 | 指南 |
+| 任务 | 入口 |
 | --- | --- |
-| 构建、自动发布与回滚 | [GitHub Actions](GITHUB-CICD.md) · [生产部署](PRODUCTION-DEPLOYMENT.md) |
-| 课程助教与模型配置 | [Course Harness 部署](COURSE-HARNESS-DEPLOYMENT.md) · [模型服务设置](MODEL-SERVICE-CONFIGURATION.md) |
-| AI 广场与项目展示 | [国际化](AI-SQUARE-I18N.md) · [项目封面](PROJECT-COVER-ASSETS.md) |
-| 提示词工作台课程 | [课程设计](PROMPT-WORKBENCH-COURSE-DESIGN.md) · [实现](PROMPT-WORKBENCH-IMPLEMENTATION.md) · [验收记录](PROMPT-WORKBENCH-ACCEPTANCE-20261127.md) |
-| 架构与功能边界 | [平台架构](ARCHITECTURE.md) · [项目状态](PROJECT-STATUS.md) · [历史模块下架](OPENCLAW-RETIREMENT.md) |
-| 功能开发与验收 | [验收清单](feature-delivery-checklist.md) · [前端设计](../EDU_Frontend/DESIGN.md) · [Go 后端](../EDU_Backend_Go/README.md) |
-| 实训集群安装 | [Ubuntu 24 单节点部署参考](reference/Ubuntu24_K8S单节点部署教程.md) |
+| 启动开发环境、排查本地服务 | [本地开发](DEVELOPMENT.md) |
+| 自动发布、配置模型服务 | [平台运维](OPERATIONS.md) |
+| 手动部署、数据库备份与灾难恢复 | [部署手册](../deploy/README.md) |
+| 运行课程智能助教 | [Course Harness](../services/course-harness/README.md) |
+
+平台架构和教学流程见[仓库首页](../README.md#architecture)。功能验收要求见[工程约定](../AGENTS.md)。

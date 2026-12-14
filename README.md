@@ -28,7 +28,7 @@ bash scripts/local-dev.sh check
 
 打开 [本地平台](http://localhost:3000)。首次初始化的管理员账号为 `admin`，随机密码保存在本机 `.runtime/local-dev.env` 的 `LOCAL_ADMIN_PASSWORD`。`check` 会检查首页、API 健康状态和课程列表。
 
-Compose 启动前端、Go API 和 MySQL。要创建真实实验会话，还需配置 Kubernetes 集群及运行时命名空间。课程页的嵌入式助教需要单独运行 Harness 服务。配置步骤见[本地开发指南](docs/LOCAL-DEVELOPMENT.md)。
+Compose 启动前端、Go API 和 MySQL。要创建真实实验会话，还需配置 Kubernetes 集群及运行时命名空间。课程页的嵌入式助教需要单独运行 Harness 服务。配置步骤见[本地开发指南](docs/DEVELOPMENT.md)。
 
 <a id="workspaces"></a>
 ## 教学工作区
@@ -60,7 +60,7 @@ Compose 启动前端、Go API 和 MySQL。要创建真实实验会话，还需�
 (cd EDU_Frontend && npm ci && npm run build)
 ```
 
-GitHub Actions 在分支推送时执行检查。启用部署后，`main` 通过检查会自动发布前端与 Go API，执行备份、版本校验和健康检查。数据库迁移、实训镜像和独立 Harness 服务分别维护。详见[发布与回滚指南](docs/GITHUB-CICD.md)。
+GitHub Actions 在分支推送时执行检查。启用部署后，`main` 通过检查会自动发布前端与 Go API，执行备份、版本校验和健康检查。数据库迁移、实训镜像和独立 Harness 服务分别维护。详见[发布与回滚指南](docs/OPERATIONS.md)。
 
 <a id="documentation"></a>
 ## 文档导航
@@ -68,8 +68,9 @@ GitHub Actions 在分支推送时执行检查。启用部署后，`main` 通过�
 | 任务 | 文档 |
 | --- | --- |
 | 首次参与项目 | [文档索引](docs/README.md) · [工程约定](AGENTS.md) |
-| 本地运行与联调 | [本地开发指南](docs/LOCAL-DEVELOPMENT.md) · [Go 后端配置](EDU_Backend_Go/README.md) |
-| 理解架构与运行时 | [架构总览](docs/ARCHITECTURE.md) · [项目状态与已知边界](docs/PROJECT-STATUS.md) |
-| 开发与验收 | [前端设计规范](EDU_Frontend/DESIGN.md) · [工程约定](AGENTS.md) · [功能验收清单](docs/feature-delivery-checklist.md) |
+| 本地运行与联调 | [本地开发指南](docs/DEVELOPMENT.md) · [Go 后端配置](EDU_Backend_Go/README.md) |
+| 开发与验收 | [前端设计规范](EDU_Frontend/DESIGN.md) · [工程约定](AGENTS.md) |
 | 使用项目 Skill | [Agent EDU 平台开发与验证指南](.agents/skills/agent-edu-platform/SKILL.md) |
 | 查找更多资料 | [文档索引](docs/README.md) |
+
+应用源码分别位于 `EDU_Frontend/` 和 `EDU_Backend_Go/`。`courses/` 集中管理案例工程、教学素材（`materials/`）和课程手册（`manuals/`）。镜像构建资源位于 `环境开发/`，助教服务封装位于 `services/`，其上游源码位于 `third_party/`。
