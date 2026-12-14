@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="EDU_Frontend/public/home/platform-mark.png" width="64" height="64" alt="Agent EDU Lab 标识">
-</p>
+![Agent EDU Lab 首页：机械手视频首屏与学习中心入口](docs/assets/readme/home-hero.jpg)
 
 <h1 align="center">Agent EDU Lab</h1>
 <p align="center">面向高校与职业教育的 AI 智能体教学与云端实训平台</p>
@@ -12,8 +10,6 @@
 </p>
 
 学生可以在浏览器中阅读实训手册、编辑源码、运行项目，并将源码与验证记录提交给教师。教师依据步骤验证结果批改作业，管理员通过运行工作台查看实验会话、集群状态与资源配额。平台支持中英文界面，以及课程、项目和实训手册的双语内容管理。
-
-![提示词工作台实训：在云桌面的浏览器中预览项目](EDU_Frontend/public/home/showcase/run.png)
 
 <a id="quick-start"></a>
 ## 快速启动
@@ -41,18 +37,12 @@ Compose 启动前端、Go API 和 MySQL。要创建真实实验会话，还需�
 | 教师 | 编排课程与实训手册，向班级发布作业，查看提交附件与验证记录，评分并发布成绩 | `/teacher/dashboard` |
 | 管理员 | 监控实验会话与集群健康状态，设置并发配额，管理用户权限、内容发布和 AI 服务配置 | `/admin/dashboard` |
 
+![提示词工作台实训：学生在云桌面浏览器中检查项目运行效果](EDU_Frontend/public/home/showcase/run.png)
+
 <a id="architecture"></a>
 ## 系统架构
 
-```mermaid
-flowchart LR
-  Web["学生端 · 教务端 · 管理端"] --> API["Go API · Gin / Casbin"]
-  API --> DB["MySQL · GORM"]
-  API --> Lab["Kubernetes Classic Lab"]
-  Lab --> Tools["WebIDE · 云桌面 · 终端"]
-  API --> Model["模型服务"]
-  Web --> Tutor["嵌入式智能助教 · Harness"]
-```
+![平台架构：三端通过 Go API 访问教学数据、Kubernetes 实训环境与模型服务，课程工作区嵌入 Harness 助教](docs/assets/readme/platform-architecture.png)
 
 - **Web 客户端**使用 React、TypeScript 和 Vite。三端共享 HeroUI 组件与 i18next 语言资源。
 - **Go API** 处理课程、项目、作业和权限。课程内容按语言读取，学习进度关联到同一课程、课时或手册步骤。
@@ -79,4 +69,5 @@ GitHub Actions 在分支推送时执行检查。启用部署后，`main` 通过�
 | 本地运行与联调 | [本地开发指南](docs/LOCAL-DEVELOPMENT.md) · [Go 后端配置](EDU_Backend_Go/README.md) |
 | 理解架构与运行时 | [架构总览](docs/ARCHITECTURE.md) · [项目状态与已知边界](docs/PROJECT-STATUS.md) |
 | 开发与验收 | [前端设计规范](EDU_Frontend/DESIGN.md) · [工程约定](AGENTS.md) · [功能验收清单](docs/feature-delivery-checklist.md) |
+| 使用项目 Skill | [Agent EDU 平台开发与验证指南](.agents/skills/agent-edu-platform/SKILL.md) |
 | 查找更多资料 | [文档索引](docs/README.md) |
