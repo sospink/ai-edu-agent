@@ -1,100 +1,82 @@
-# Agent EDU Lab
+<p align="center">
+  <img src="EDU_Frontend/public/home/platform-mark.png" width="64" height="64" alt="Agent EDU Lab 标识">
+</p>
 
-Agent EDU Lab 是面向编程与 AI 智能体课程的实训教学平台。当前项目已经从早期 `TS 后端 + Docker 实验环境` 演进为 **Go 主后端 + K8S Classic Lab + 三端教学闭环** 的完整平台。
+<h1 align="center">Agent EDU Lab</h1>
+<p align="center">面向高校与职业教育的 AI 智能体教学与云端实训平台</p>
+<p align="center">
+  <a href="https://github.com/sospink/ai-edu-agent/actions/workflows/edu-backend-go-ci.yml"><img src="https://github.com/sospink/ai-edu-agent/actions/workflows/edu-backend-go-ci.yml/badge.svg?branch=main" alt="main 分支构建与发布状态"></a>
+</p>
+<p align="center">
+  <a href="#quick-start">快速启动</a> · <a href="#workspaces">教学工作区</a> · <a href="#architecture">系统架构</a> · <a href="#documentation">文档导航</a>
+</p>
 
-新会话不要从旧 Docker 管理面或旧 TS 路由开始判断当前事实。当前事实入口见 [docs/START-HERE.md](docs/START-HERE.md)，架构总览见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+学生可以在浏览器中阅读实训手册、编辑源码、运行项目，并将源码与验证记录提交给教师。教师依据步骤验证结果批改作业，管理员通过运行工作台查看实验会话、集群状态与资源配额。平台支持中英文界面，以及课程、项目和实训手册的双语内容管理。
 
-## 当前平台形态
+![提示词工作台实训：在云桌面的浏览器中预览项目](EDU_Frontend/public/home/showcase/run.png)
 
-```mermaid
-flowchart LR
-  Student["学生端 /study /projects /lab"] --> API["Go API /api/*"]
-  Teacher["教师端 /teacher/*"] --> API
-  Admin["管理端 /admin/*"] --> API
-  API --> Domain["业务域: course project agent lab classroom assignment publishing operations"]
-  Domain --> DB["MySQL / GORM"]
-  Domain --> K8S["K8S Runtime: Pod Service noVNC exec janitor"]
-  Domain --> AI["Qwen / DashScope"]
-```
+<a id="quick-start"></a>
+## 快速启动
 
-## 主能力闭环
-
-- 学生端：课程学习、项目实战、Agent 步骤引导、Classic Lab、作业提交、成绩反馈、学习成果概览。
-- 教师端：班级管理、课程 / 项目 / 手册内容生产、发布检查、作业发布、提交批改、成绩簿、教学过程工作台、Agent 观察台、AI 辅助草稿。
-- 管理端：用户与班级观测、内容治理、作业质量观测、K8S 会话治理、资源配额、集成健康、审计日志、AI 能力开关。
-- 实训运行时：课程和项目统一走 K8S Classic Lab，覆盖 Pod / Service / noVNC / WebSocket terminal / exec / stop / janitor。
-
-## 技术栈
-
-| 层 | 当前主线 |
-| --- | --- |
-| 前端 | React 18 + TypeScript + Vite + HeroUI + Tailwind + Framer Motion |
-| 后端 | Go + Gin + GORM + Casbin + Redis token blacklist + MySQL |
-| 实训运行时 | K8S client-go、Pod / Service、noVNC 代理、K8S exec terminal bridge |
-| AI / 集成 | Qwen / DashScope |
-| 历史实现 | TS 后端已从主分支移除，可通过 Git 历史查询 |
-
-## 目录入口
-
-- [AGENTS.md](AGENTS.md)：项目约束、编码边界、分层闭环完成标准。
-- [docs/README.md](docs/README.md)：文档索引。
-- [docs/PROJECT-STATUS.md](docs/PROJECT-STATUS.md)：当前已落地主链路与仍需收口项。
-- [docs/REPO-MAP.md](docs/REPO-MAP.md)：仓库目录、主入口、历史目录边界。
-- [EDU_Backend_Go/README.md](EDU_Backend_Go/README.md)：Go 后端启动、配置与模块说明。
-- [EDU_Frontend/DESIGN.md](EDU_Frontend/DESIGN.md)：前端视觉与组件规范。
-
-## 本地开发
-
-首次拉取请使用 [同事拉取与本地运行指南](docs/LOCAL-DEVELOPMENT.md)。独立本地数据库和前后端可通过以下命令启动，无需生产环境配置：
+在装有 Git、Bash、OpenSSL 和 Docker Compose v2 的开发机上执行以下命令。
 
 ```bash
+git clone https://github.com/sospink/ai-edu-agent.git
+cd ai-edu-agent
 bash scripts/local-dev.sh init
 bash scripts/local-dev.sh up
 bash scripts/local-dev.sh check
 ```
 
-默认访问 `http://localhost:3000`，管理员为 `admin`，首次随机密码保存在本机 `.runtime/local-dev.env`。K8S 实训和嵌入式助教需要额外运行时配置，具体边界见上述指南。
+打开 [本地平台](http://localhost:3000)。首次初始化的管理员账号为 `admin`，随机密码保存在本机 `.runtime/local-dev.env` 的 `LOCAL_ADMIN_PASSWORD`。`check` 会检查首页、API 健康状态和课程列表。
 
-### 前端
+Compose 启动前端、Go API 和 MySQL。要创建真实实验会话，还需配置 Kubernetes 集群及运行时命名空间。课程页的嵌入式助教需要单独运行 Harness 服务。配置步骤见[本地开发指南](docs/LOCAL-DEVELOPMENT.md)。
 
-```bash
-cd EDU_Frontend
-npm run dev -- --host 0.0.0.0
+<a id="workspaces"></a>
+## 教学工作区
+
+| 角色 | 工作流程 | 入口 |
+| --- | --- | --- |
+| 学生 | 选择课程或项目，在 WebIDE 中编辑源码，通过终端运行命令，在云桌面预览应用，提交成果并查看反馈 | `/study`、`/projects`、`/lab` |
+| 教师 | 编排课程与实训手册，向班级发布作业，查看提交附件与验证记录，评分并发布成绩 | `/teacher/dashboard` |
+| 管理员 | 监控实验会话与集群健康状态，设置并发配额，管理用户权限、内容发布和 AI 服务配置 | `/admin/dashboard` |
+
+<a id="architecture"></a>
+## 系统架构
+
+```mermaid
+flowchart LR
+  Web["学生端 · 教务端 · 管理端"] --> API["Go API · Gin / Casbin"]
+  API --> DB["MySQL · GORM"]
+  API --> Lab["Kubernetes Classic Lab"]
+  Lab --> Tools["WebIDE · 云桌面 · 终端"]
+  API --> Model["模型服务"]
+  Web --> Tutor["嵌入式智能助教 · Harness"]
 ```
 
-- 默认地址：http://localhost:3000
+- **Web 客户端**使用 React、TypeScript 和 Vite。三端共享 HeroUI 组件与 i18next 语言资源。
+- **Go API** 处理课程、项目、作业和权限。课程内容按语言读取，学习进度关联到同一课程、课时或手册步骤。
+- **Classic Lab** 通过 Kubernetes Pod 与 Service 提供实训环境，通过 WebSocket 桥接终端，通过 noVNC 提供桌面访问。运行时支持主动停止、到期回收和孤儿资源清理。
+- **AI 助教与步骤验证**为学生提供课程问答、代码解释和实训反馈。手册可配置验证规则，在实验环境中执行，结果可用于排错与教师复核。
 
-### Go 后端
+## 开发与发布
 
-```bash
-cd EDU_Backend_Go
-go run ./cmd/server
-```
-
-- 本地 `.env` 默认覆盖到：http://localhost:4000
-- 健康检查：http://localhost:4000/api/health
-- 若未加载本地 `.env`，`configs/app.yaml` 中的样板端口仍保留为 `4002`。
-
-## 验证命令
+在仓库根目录运行 Go 测试和前端生产构建。
 
 ```bash
-cd EDU_Backend_Go
-go test ./...
+(cd EDU_Backend_Go && go test ./...)
+(cd EDU_Frontend && npm ci && npm run build)
 ```
 
-```bash
-cd EDU_Frontend
-npm exec tsc --noEmit
-```
+GitHub Actions 在分支推送时执行检查。启用部署后，`main` 通过检查会自动发布前端与 Go API，执行备份、版本校验和健康检查。数据库迁移、实训镜像和独立 Harness 服务分别维护。详见[发布与回滚指南](docs/GITHUB-CICD.md)。
 
-## 开发边界
+<a id="documentation"></a>
+## 文档导航
 
-- 新能力优先进入 `EDU_Backend_Go/`，不要继续在 TS 旧后端堆新主链路。
-- Classic Lab 当前以 K8S 为准，`/api/docker/*` 是遗留旧管理面语义。
-- 项目实训统一从项目详情进入 `/lab`，不再按标签或项目类型分流运行时。
-- 页面、工作台、管理页、业务模块都要先按 [feature-delivery-checklist.md](docs/feature-delivery-checklist.md) 列最小闭环，未覆盖闭环时只能称“首版主链路”或“展示层”。
-- 不要把 `.env`、Qwen / DashScope 凭证或前端 `VITE_*TOKEN` 提交到 GitHub。
-
-## 当前完成度表述
-
-项目已经具备完整实训平台的主流程骨架与 M0-M7 首版主链路，但仍保留浏览器级全量回归、生产级成本账单、AI 运维与 prompt 治理等后续收口项。OpenClaw 产品模块已于 2026-07-14 下架，回滚源与数据策略见 [docs/OPENCLAW-RETIREMENT.md](docs/OPENCLAW-RETIREMENT.md)。除非对应验收项全部覆盖，文档和提交说明都应使用“已完成首版主链路”，不要直接写“模块已完成”。
+| 任务 | 文档 |
+| --- | --- |
+| 首次参与项目 | [项目导览](docs/START-HERE.md) · [仓库目录](docs/REPO-MAP.md) |
+| 本地运行与联调 | [本地开发指南](docs/LOCAL-DEVELOPMENT.md) · [Go 后端配置](EDU_Backend_Go/README.md) |
+| 理解架构与运行时 | [架构总览](docs/ARCHITECTURE.md) · [项目状态与已知边界](docs/PROJECT-STATUS.md) |
+| 开发与验收 | [前端设计规范](EDU_Frontend/DESIGN.md) · [工程约定](AGENTS.md) · [功能验收清单](docs/feature-delivery-checklist.md) |
+| 查找更多资料 | [文档索引](docs/README.md) |
