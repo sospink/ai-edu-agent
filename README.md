@@ -1,4 +1,6 @@
-![Agent EDU Lab 首页：机械手视频首屏与学习中心入口](docs/assets/readme/home-hero.jpg)
+<p align="center">
+  <img src="EDU_Frontend/public/home/platform-mark.png" width="64" height="64" alt="Agent EDU Lab 平台标识">
+</p>
 
 <h1 align="center">Agent EDU Lab</h1>
 <p align="center">面向高校与职业教育的 AI 智能体教学与云端实训平台</p>
@@ -37,7 +39,7 @@ Compose 启动前端、Go API 和 MySQL。要创建真实实验会话，还需�
 | 教师 | 编排课程与实训手册，向班级发布作业，查看提交附件与验证记录，评分并发布成绩 | `/teacher/dashboard` |
 | 管理员 | 监控实验会话与集群健康状态，设置并发配额，管理用户权限、内容发布和 AI 服务配置 | `/admin/dashboard` |
 
-![提示词工作台实训：学生在云桌面浏览器中检查项目运行效果](EDU_Frontend/public/home/showcase/run.png)
+![Agent EDU Lab 首页：机械手视频首屏与学习中心入口](docs/assets/readme/home-hero.jpg)
 
 <a id="architecture"></a>
 ## 系统架构
