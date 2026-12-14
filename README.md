@@ -73,4 +73,4 @@ GitHub Actions 在分支推送时执行检查。启用部署后，`main` 通过�
 | 使用项目 Skill | [Agent EDU 平台开发与验证指南](.agents/skills/agent-edu-platform/SKILL.md) |
 | 查找更多资料 | [文档索引](docs/README.md) |
 
-应用源码分别位于 `EDU_Frontend/` 和 `EDU_Backend_Go/`。`courses/` 集中管理案例工程、教学素材（`materials/`）和课程手册（`manuals/`）。镜像构建资源位于 `环境开发/`，助教服务封装位于 `services/`，其上游源码位于 `third_party/`。
+应用源码分别位于 `EDU_Frontend/` 和 `EDU_Backend_Go/`。`courses/` 集中管理案例工程、教学素材（`materials/`）和课程手册（`manuals/`）。镜像构建资源位于 `环境开发/`。`services/` 下的 `course-harness/` 和 `ai-square-harness/` 分别服务于课程助教和 AI 广场，`deepseek-harness/` 保存上游参考源码。

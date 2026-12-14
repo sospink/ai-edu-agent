@@ -2,7 +2,7 @@
 
 - 上游仓库：`https://github.com/deepseek-ai/deepseek-harness.git`
 - 固定提交：`4b399c39a6d1479cd84ca591b4d7c88e24d38a96`
-- 源码目录：`third_party/deepseek-harness/`
+- 源码目录：`services/deepseek-harness/`
 - 导入方式：从上述提交执行 `git archive`，保留全部已跟踪文件；不复制 `.git`、未跟踪文件、本地配置或运行数据。
 - 许可证：源码目录内的 `LICENSE` 和 `THIRD_PARTY_NOTICES.md` 原样保留。
 

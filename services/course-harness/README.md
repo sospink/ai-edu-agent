@@ -4,7 +4,7 @@
 
 ## 平台品牌
 
-完整上游参考源码已随仓库提交在 `third_party/deepseek-harness/`；固定提交、许可证和线上运行时版本差异见 `third_party/DEEPSEEK-HARNESS.md`。
+完整上游参考源码已随仓库提交在 `services/deepseek-harness/`；固定提交、许可证和线上运行时版本差异见 [上游版本说明](UPSTREAM.md)。
 
 - `brand/` 使用原版 `sidebar.brand.mark`、`sidebar.brand.name`、`conversation.hero.brand.mark` 插槽，复用运行时 React，不另造聊天页面。
 - Host 的 `webServer.tapIndex` 设置初始标题、EDU 图标及启动文字。客户端只监听 `<title>` 的产品后缀，确保切换会话与语言后仍保留平台名称；不扫描页面正文。

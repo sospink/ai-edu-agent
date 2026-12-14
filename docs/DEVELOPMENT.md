@@ -56,7 +56,7 @@ bash scripts/local-dev.sh down
 
 K8S Classic Lab 默认关闭。Desktop、WebIDE、Terminal 和执行验证需要另行接入测试集群，配置独立 namespace、镜像与配额；禁止直接复用生产 kubeconfig 和运行命名空间。启用这些能力不是“启动页面”就自动具备的。
 
-Harness 完整上游源码在 `third_party/deepseek-harness/`；平台运行封装在 `services/course-harness/`。可单独在本机 Docker 构建并验证官方 Web：
+Harness 完整上游源码在 `services/deepseek-harness/`；平台运行封装在 `services/course-harness/`。可单独在本机 Docker 构建并验证官方 Web：
 
 ```bash
 docker build --platform linux/amd64 -t agent-edu-harness:local services/course-harness

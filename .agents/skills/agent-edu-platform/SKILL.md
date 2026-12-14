@@ -22,7 +22,7 @@ description: 在 Agent EDU Lab 仓库开发、排查或验证课程与项目、�
 | 班级、作业、批改 | `services/classroom.ts`、`assignment.ts`，Go 的 `classroom`、`assignment`、`teacher` | 用同一任务依次验证教师发布、学生提交、教师批改、学生读取反馈。额外检查其他班级的访问边界 |
 | Classic Lab | `services/lab.ts`、`internal/domain/lab/`、`internal/infra/k8s/`、`internal/transport/websocket/` | 依据用户与客户端会话定位资源，检查创建、续租、代理、终端、停止和回收。覆盖重复请求、配额用尽、资源已消失 |
 | 实训手册步骤 | `services/agent.ts`、Go 的 `agent` 和 `lab` | 追踪 `POST /api/agent/verify` 的手册、步骤、容器与当前用户；检查成功后写入进度、失败后保留重试。环境命令入口为 `POST /api/lab/execute` |
-| AI 助教与模型 | `internal/domain/courseharness/`、`llm/`、`agent/`、`third_party/deepseek-harness/` | 区分嵌入式 Harness、平台问答流与实训规则验证。核对模型设置、输出语言、流中断与错误兜底。凭证留在服务端 |
+| AI 助教与模型 | `internal/domain/courseharness/`、`llm/`、`agent/`、`services/deepseek-harness/` | 区分嵌入式 Harness、平台问答流与实训规则验证。核对模型设置、输出语言、流中断与错误兜底。凭证留在服务端 |
 | 管理与运维 | `services/dashboard.ts`、`adminRbac.ts`、`adminSettings.ts`、Go 的 `operations` | 核对会话列表与 K8S 状态。执行管理操作后刷新对应详情和统计，验证权限不足与集成不可用状态 |
 
 表内 `services/` 相对 `EDU_Frontend/src/`，`internal/` 相对 `EDU_Backend_Go/`。例如排查“终端可用但桌面失败”，分别追踪 `/ws/terminal` 的 exec 链路与 `/api/lab/proxy/` 的目标 Service、端口和就绪状态。需要真实集群的验证在具备相应配置的环境中执行。
